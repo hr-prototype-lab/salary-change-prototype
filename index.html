@@ -219,7 +219,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 .cancelled-message span { white-space:pre-wrap;overflow-wrap:anywhere }
 .cancel-request-modal [data-part="supporting-text"] { width:100%;text-align:left;justify-content:flex-start }
 </style>
-<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=eb0e68880f075c5a">
+<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=13d0b8fa88e71b11">
 </head>
 <body>
 <aside class="portal-header" aria-label="Меню Сферы">
@@ -264,10 +264,10 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
         <label class="field"><span>дата изменения</span><input id="date" type="date" required></label>
         <label class="field"><span>оклад с РК СН, ₽</span><input id="gross" type="number" step="0.01" min="0.01" placeholder="оклад с РК СН, ₽" required></label>
       </div>
-      <div>
+      <label class="field comment"><span id="comment-label">комментарий</span><textarea id="comment" required rows="3" placeholder="комментарий"></textarea></label>
+      <div class="salary-attachments">
         <div id="salary-file-picker"></div>
       </div>
-      <label class="field comment"><span id="comment-label">комментарий</span><textarea id="comment" required rows="3" placeholder="комментарий"></textarea></label>
     </div>
     <div id="pay">
       <div class="mobile-pay-sticky"><div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="pay-toggle" type="button" aria-pressed="false" aria-controls="pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -301,14 +301,13 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
       <div id="submitted-tabs"></div>
       <div id="submitted-main-panel">
       <div class="person submitted-person"><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · ЭКДО</small></div></div>
-      <dl class="submitted-data submitted-main-data"><div><dt>причина изменения</dt><dd id="submitted-reason"></dd></div><div><dt>дата изменения</dt><dd id="submitted-date"></dd></div></dl>
+      <dl class="submitted-data submitted-main-data"><div><dt>причина изменения</dt><dd id="submitted-reason"></dd></div><div><dt>дата изменения</dt><dd id="submitted-date"></dd></div><div><dt>комментарий</dt><dd id="submitted-comment"></dd></div></dl>
       <div class="submitted-pay"><div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="review-pay-toggle" type="button" aria-pressed="false" aria-controls="review-pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M1.46969 1.46967C1.76258 1.17678 2.23745 1.17678 2.53035 1.46967L22.5303 21.4697C22.8232 21.7626 22.8232 22.2374 22.5303 22.5303C22.2375 22.8232 21.7626 22.8232 21.4697 22.5303L17.3626 18.4232C16.0753 19.1017 14.6693 19.5306 13.2189 19.6852C11.5788 19.8599 9.92032 19.6799 8.35598 19.1572C6.79164 18.6346 5.35802 17.7815 4.15241 16.656C2.94681 15.5304 1.99741 14.1587 1.36865 12.6339C1.36525 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36525 11.3743 1.36865 11.3661C2.19541 9.36115 3.56949 7.63706 5.32505 6.38569L1.46969 2.53033C1.17679 2.23744 1.17679 1.76256 1.46969 1.46967ZM6.4028 7.46344C4.78197 8.55823 3.51407 10.1072 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.3089 13.3978 4.13198 14.5848 5.17604 15.5595C6.2244 16.5383 7.47102 17.28 8.83132 17.7345C10.1916 18.189 11.6338 18.3456 13.0599 18.1936C14.1655 18.0758 15.2414 17.7747 16.2441 17.3047L14.0678 15.1284C13.4494 15.5372 12.7189 15.7565 11.9673 15.75C10.9841 15.7414 10.0435 15.3471 9.34823 14.6518C8.65295 13.9565 8.25857 13.016 8.25002 12.0327C8.24349 11.2812 8.46279 10.5506 8.87157 9.93222L6.4028 7.46344ZM9.96964 11.0303C9.82346 11.3363 9.74697 11.6743 9.74997 12.0197C9.75509 12.6096 9.99172 13.174 10.4089 13.5911C10.8261 14.0083 11.3904 14.2449 11.9803 14.2501C12.3257 14.2531 12.6637 14.1766 12.9697 14.0304L9.96964 11.0303ZM17.0623 7.12491C15.1803 6.02055 12.9885 5.56251 10.8218 5.82073C10.4105 5.86975 10.0373 5.57605 9.98829 5.16475C9.93927 4.75345 10.233 4.38029 10.6443 4.33127C13.1363 4.03429 15.657 4.56108 17.8215 5.83119C19.986 7.1013 21.6753 9.04492 22.6314 11.3652C22.6332 11.3695 22.6349 11.3738 22.6366 11.3781C22.6381 11.382 22.6397 11.386 22.6411 11.39C22.787 11.7829 22.787 12.2151 22.6411 12.608C22.638 12.6164 22.6348 12.6247 22.6314 12.633C22.2382 13.5862 21.7186 14.4821 21.0866 15.2967C20.8327 15.624 20.3615 15.6835 20.0343 15.4296C19.707 15.1757 19.6475 14.7045 19.9015 14.3773C20.4474 13.6736 20.8969 12.9001 21.2379 12.0774C21.2547 12.0264 21.2547 11.9715 21.2379 11.9206C20.4053 9.91019 18.9393 8.22631 17.0623 7.12491Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg><svg aria-hidden="true" data-eye="show" hidden width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 5.75061C10.0196 5.75061 8.08376 6.33865 6.43794 7.44018C4.79701 8.53843 3.51806 10.0978 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.51806 13.9022 4.79701 15.4616 6.43794 16.5598C8.08376 17.6613 10.0196 18.2494 12 18.2494C13.9804 18.2494 15.9163 17.6613 17.5621 16.5598C19.203 15.4616 20.482 13.9022 21.2379 12.0784C21.2547 12.0275 21.2547 11.9725 21.2379 11.9216C20.482 10.0978 19.203 8.53843 17.5621 7.44018C15.9163 6.33865 13.9804 5.75061 12 5.75061ZM5.60363 6.19361C7.49632 4.92685 9.72253 4.25061 12 4.25061C14.2775 4.25061 16.5037 4.92685 18.3964 6.19361C20.2891 7.46037 21.763 9.26059 22.6314 11.366C22.6348 11.3743 22.638 11.3826 22.6411 11.391C22.787 11.7839 22.787 12.2161 22.6411 12.609C22.638 12.6174 22.6348 12.6257 22.6314 12.6339C21.763 14.7394 20.2891 16.5396 18.3964 17.8064C16.5037 19.0731 14.2775 19.7494 12 19.7494C9.72253 19.7494 7.49632 19.0731 5.60363 17.8064C3.71094 16.5396 2.237 14.7394 1.36867 12.6339C1.36526 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36526 11.3743 1.36867 11.366C2.237 9.26059 3.71094 7.46037 5.60363 6.19361ZM12 9.74999C10.7574 9.74999 9.75002 10.7574 9.75002 12C9.75002 13.2426 10.7574 14.25 12 14.25C13.2427 14.25 14.25 13.2426 14.25 12C14.25 10.7574 13.2427 9.74999 12 9.74999ZM8.25002 12C8.25002 9.92893 9.92895 8.24999 12 8.24999C14.0711 8.24999 15.75 9.92893 15.75 12C15.75 14.0711 14.0711 15.75 12 15.75C9.92895 15.75 8.25002 14.0711 8.25002 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg></button></div><div id="submitted-table"></div></div>
       <div id="submitted-documents"></div>
-      <dl class="submitted-data submitted-comment"><div><dt>комментарий</dt><dd id="submitted-comment"></dd></div></dl>
       </div>
       <div id="submitted-history" hidden><p>заявка отправлена на согласование</p></div>
     </div>
@@ -462,7 +461,7 @@ legend { padding:0;margin:0 0 6px }
 .kit-budget [data-part="options"] { gap:12px 24px;flex-wrap:wrap }
 .radio-row label { display:flex;align-items:center;gap:8px;cursor:pointer }
 input[type=radio] { width:24px;height:24px;margin:0;accent-color:#000 }
-.amounts { max-width:294px;margin-bottom:8px }
+.amounts { max-width:294px;margin-bottom:0 }
 .salary-fields > .kit-field:last-child { margin-top:8px }
 #result:empty { display:none }
 .icon { min-height:28px;padding:0 8px;background:transparent }
@@ -723,7 +722,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=eb0e68880f075c5a"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=13d0b8fa88e71b11"></script>
 
 <script>
 (() => {
@@ -929,4 +928,8 @@ body[data-prototype-branch="initiator"]:has(#entry:not([hidden])) > main:first-o
 :is(#cb-screen,#approver-screen) .role-breadcrumbs { margin-bottom:8px;min-height:20px }
 </style>
 
-<!-- prototype-release:eb0e68880f075c5a -->
+<style>
+#request .salary-fields > .salary-attachments { margin-top:12px }
+</style>
+
+<!-- prototype-release:13d0b8fa88e71b11 -->
