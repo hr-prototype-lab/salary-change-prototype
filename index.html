@@ -220,7 +220,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 .cancelled-message span { white-space:pre-wrap;overflow-wrap:anywhere }
 .cancel-request-modal [data-part="supporting-text"] { width:100%;text-align:left;justify-content:flex-start }
 </style>
-<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=e29fe24fbcf7512a">
+<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=d92967dae66ad245">
 </head>
 <body>
 <aside class="portal-header" aria-label="Меню Сферы">
@@ -595,25 +595,34 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
   const money = new Intl.NumberFormat('ru-RU', { style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:2 });
   const growth = new Intl.NumberFormat('ru-RU', { style:'percent',maximumFractionDigits:2,signDisplay:'exceptZero' });
   const dateLabel = new Intl.DateTimeFormat('ru-RU', { day:'numeric', month:'long' });
+  let selectedEmployee = {name:'Пирогова Анастасия Дмитриевна',id:'2094934'};
 
   function showForm() {
     get('entry').hidden = get('subtitle').hidden = true;
     form.hidden = false;
-    document.querySelector('.page-head h1').textContent = 'изменение оклада сотрудника Пирогова Анастасия Дмитриевна';
+    document.querySelector('.page-head h1').textContent = 'изменение оклада сотрудника ' + selectedEmployee.name;
   }
 
-  get('add').addEventListener('click', () => {
+  document.addEventListener('salary-employee-selected', event => {
+    selectedEmployee = event.detail;
+    for (const card of document.querySelectorAll('.person.submitted-person')) {
+      const text = card.querySelector(':scope > div');
+      text.firstChild.textContent = selectedEmployee.name;
+      text.querySelector('small').textContent = selectedEmployee.id + ' · ЭКДО';
+      const image = card.querySelector('.employee-photo img');
+      image.src = selectedEmployee.photo || 'salary-sphere/approver-portraits-color.png';
+      image.style.cssText = selectedEmployee.photo ? '' : `width:500%;height:200%;left:${-(selectedEmployee.portrait%5)*100}%;top:${-Math.floor(selectedEmployee.portrait/5)*100}%;object-fit:fill`;
+    }
+    for (const heading of document.querySelectorAll('#cb-screen header h1,#approver-screen header h1')) heading.textContent = 'согласовать изменение оклада сотрудника ' + selectedEmployee.name;
     showForm();
-    get('reason').focus({preventScroll:true});
+  });
+
+  get('add').addEventListener('click', () => {
+    document.dispatchEvent(new Event('salary-employee-role-open'));
   });
   get('mobile-back').addEventListener('click',()=>get('employee-edit').click());
   get('employee-edit').addEventListener('click', () => {
-    form.hidden = true;
-    get('entry').hidden = get('subtitle').hidden = false;
-    document.querySelector('.page-head h1').textContent = 'изменение оклада для офисных сотрудников';
-    if (location.hash === '#salary') history.replaceState(null, '', location.pathname + location.search);
-    window.scrollTo(0, 0);
-    get('add').focus({preventScroll:true});
+    document.dispatchEvent(new Event('salary-employee-role-open'));
   });
   if (location.hash === '#salary') showForm();
 
@@ -723,7 +732,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=e29fe24fbcf7512a"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=d92967dae66ad245"></script>
 
 <script>
 (() => {
@@ -932,5 +941,47 @@ body[data-prototype-branch="initiator"]:has(#entry:not([hidden])) > main:first-o
 <style>
 #request .salary-fields > .salary-attachments { margin-top:12px }
 </style>
+<style>
+.employee-role-modal { width:736px;max-width:calc(100vw - 32px) }
+.employee-role-modal [data-part="title"] { white-space:normal }
+.employee-role-list { display:flex;flex-direction:column;margin-inline:-12px }
+.employee-role-list .employee-role-option[data-part="root"] { width:100%;height:auto;min-height:70px;padding:10px 8px 12px 12px;border-radius:8px;text-align:left }
+.employee-role-option [data-part="content"],.employee-role-option [data-part="label"] { width:100% }
+.employee-role-content { display:flex;align-items:center;gap:12px;width:100%;white-space:normal }
+.employee-role-text { display:flex;flex:1;flex-direction:column;gap:6px;min-width:0;font:18px/24px var(--sph-font-family-primary) }
+.employee-role-text small { font:14px/18px var(--sph-font-family-primary);color:var(--sph-color-gray-dark) }
+.employee-role-content svg { flex:none }
+.employee-role-list .employee-role-option[data-part="root"]:is(:hover,[data-hovered],[data-pressed],[aria-pressed="true"]) { background:var(--sph-color-gray-light);color:var(--sph-color-black) }
+@media(max-width:767px) { .employee-role-modal [data-part="title"] { font-size:24px;line-height:28px } }
+</style>
+<style>
+.employee-role-modal { width:min(736px,calc(100vw - 32px));max-width:736px }
+.employee-choice-heading { display:flex;align-items:center;gap:8px;margin-left:-16px }
+.employee-choice-heading .employee-choice-back { flex:none;width:48px;min-width:48px;height:40px;min-height:40px;padding:0 }
+.employee-choice-body { display:flex;flex-direction:column;gap:16px }
+.employee-choice-role { display:flex;flex-direction:column;gap:6px;padding:8px 12px;font-size:18px;line-height:24px }
+.employee-choice-role small,.employee-position-title small,.employee-choice-person-text small,.employee-vacancy small { display:block;font:14px/18px var(--sph-font-family-primary);color:var(--sph-color-gray-dark) }
+.employee-choice-tabs [role="tablist"] { flex-wrap:nowrap;overflow-x:auto;gap:4px }
+.employee-choice-tabs [role="tab"] { white-space:nowrap;flex:none }
+.employee-choice-tabs [role="tabpanel"] { margin-top:20px;padding:0 }
+.employee-choice-group [data-part="options"] { display:flex;flex-direction:column;gap:8px }
+.employee-position { border:1px solid transparent;border-radius:16px;padding:0 11px }
+.employee-position:has(.employee-choice-person:hover) { background:var(--sph-color-gray-light) }
+.employee-position[data-selected] { border-color:var(--sph-color-black) }
+.employee-position-title { display:flex;flex-direction:column;gap:4px;padding-top:9px;padding-bottom:8px;font-size:18px;line-height:24px }
+.employee-choice-person [data-part="control"] { display:flex;align-items:center;gap:12px;width:100%;padding-bottom:12px;min-height:60px }
+.employee-choice-person [data-part="indicator"] { order:2;margin-left:auto;flex:none }
+.employee-choice-person [data-part="label"] { order:1;flex:1;min-width:0;margin:0 }
+.employee-choice-person-content { display:flex;align-items:center;gap:8px }
+.employee-choice-person-text { display:flex;flex-direction:column;gap:4px;min-width:0;font:18px/24px var(--sph-font-family-primary) }
+.employee-choice-avatar { flex:none }
+.employee-choice-pirogova [data-part="image"] { width:130%;height:130%;max-width:none;position:absolute;left:-15%;top:-15% }
+.employee-choice-portrait [data-part="image"] { width:500%;height:200%;max-width:none;position:absolute;object-fit:fill;left:var(--portrait-x);top:var(--portrait-y) }
+.employee-vacancy { display:flex;align-items:center;gap:8px;min-height:60px;padding-bottom:12px;font:18px/24px var(--sph-font-family-primary);color:var(--sph-color-gray-dark) }
+.employee-vacancy>span:last-child { display:flex;flex-direction:column;gap:4px }
+</style>
+<style>
+.employee-choice-person[data-part="radio"] { width:100% }
+</style>
 
-<!-- prototype-release:e29fe24fbcf7512a -->
+<!-- prototype-release:d92967dae66ad245 -->
