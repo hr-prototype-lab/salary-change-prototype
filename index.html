@@ -220,7 +220,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 .cancelled-message span { white-space:pre-wrap;overflow-wrap:anywhere }
 .cancel-request-modal [data-part="supporting-text"] { width:100%;text-align:left;justify-content:flex-start }
 </style>
-<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=ef5b934713555667">
+<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=73943a8ac625c687">
 </head>
 <body>
 <aside class="portal-header" aria-label="Меню Сферы">
@@ -388,13 +388,13 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
   </div></footer>
 </main>
 <main id="employee-screen" hidden aria-label="Задача сотрудника">
-<header class="page-head"><div id="employee-breadcrumbs" class="role-breadcrumbs"></div><h1>подписать заявление о согласии на изменение должностного оклада</h1></header>
+<header class="page-head"><div id="employee-breadcrumbs" class="role-breadcrumbs"></div><h1>подписать заявление о согласии на изменение оклада</h1></header>
 <div id="employee-outcome"></div>
-<div class="submitted-layout"><div class="employee-content">
 <div id="employee-tabs" hidden></div>
+<div class="submitted-layout"><div class="employee-content">
 <div id="employee-main-panel"><dl class="submitted-data">
 <div><dt>штатная должность</dt><dd>менеджер по закупкам・907365</dd></div>
-<div><dt>типовая должность</dt><dd>менеджер по закупкам・078372</dd></div>
+<div><dt>подразделение</dt><dd>Х5 Технологии</dd></div>
 <div><dt>причина изменения</dt><dd>соблюдение условий приёма или перевода</dd></div>
 <div><dt>дата изменения</dt><dd>2 сентября</dd></div>
 </dl><section class="submitted-pay"><div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="employee-pay-toggle" type="button" aria-pressed="false" aria-controls="employee-pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -758,7 +758,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=ef5b934713555667"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=73943a8ac625c687"></script>
 
 <script>
 (() => {
@@ -788,7 +788,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
       screen.setAttribute('data-task-review','');
       const action=screen.dataset.lastAction;
       screen.dataset.reviewOutcome=action || 'approve';
-      screen.querySelector('.request-status').textContent=action==='return' ? 'на доработке у инициатора' : action==='extra' ? 'на доп. согласовании' : action==='cancel' ? (screen.dataset.cancelledBy==='cb' ? 'отменена сотрудником C&B' : 'отменена инициатором') : 'выполнена';
+      screen.querySelector('.request-status').textContent=action==='return' ? (branch==='approver' ? 'выполнена' : 'на доработке у инициатора') : action==='extra' ? 'на доп. согласовании' : action==='cancel' ? (screen.dataset.cancelledBy==='cb' ? 'отменена сотрудником C&B' : 'отменена инициатором') : 'выполнена';
       screen.querySelector('.request-info dt').textContent='номер задачи';
       const content=screen.querySelector(branch==='cb' ? '#cb-review-main' : '#approver-main-panel');
       const pay=content.querySelector('.submitted-pay');
@@ -812,7 +812,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
         const banner=document.createElement('section');banner.className='task-outcome-banner';
         const icon=document.createElement('img');icon.src='salary-sphere/approver-comment.svg';icon.alt='';icon.width=24;icon.height=24;
         const body=document.createElement('div'),title=document.createElement('p'),time=document.createElement('small'),comment=document.createElement('p');
-        title.textContent=action==='reject' ? 'причина отклонения' : action==='return' ? 'причина возврата на доработку' : action==='cancel' ? 'причина отмены' : 'комментарий для доп. согласующего';
+        title.textContent=action==='reject' ? 'причина отклонения' : action==='return' ? 'причина возврата на доработку' : action==='cancel' ? (branch==='approver' ? (screen.dataset.cancelledBy==='cb' ? 'причина отмены сотрудником C&B' : 'причина отмены инициатором') : 'причина отмены') : 'комментарий для доп. согласующего';
         time.textContent=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(new Date());
         comment.textContent=screen.dataset.actionComment;body.append(title,time,comment);banner.append(icon,body);screen.querySelector('.page-head').after(banner);
       }
@@ -1228,4 +1228,46 @@ window.addEventListener('DOMContentLoaded',()=>{
 }
 </style>
 
-<!-- prototype-release:ef5b934713555667 -->
+<style>
+#employee-tabs { width:max-content;max-width:none;overflow:visible }
+#employee-tabs > div { max-width:none }
+#employee-tabs [role="tablist"] { width:max-content;max-width:none;overflow:visible }
+#employee-tabs [role="tab"] { flex-shrink:0 }
+@media(max-width:1000px) {
+  #employee-tabs,#employee-tabs > div,#employee-tabs [role="tablist"] { width:100%;max-width:100% }
+  #employee-tabs [role="tablist"] { flex-wrap:wrap }
+}
+</style>
+
+<style>
+#employee-screen>#employee-tabs { width:100%;max-width:100%;margin-top:40px;margin-bottom:16px;overflow:visible }
+#employee-screen>#employee-tabs:not([hidden])+.submitted-layout { margin-top:0 }
+#employee-screen>#employee-outcome:has(.task-outcome-banner)+#employee-tabs { margin-top:24px }
+#employee-screen>#employee-tabs [role="tablist"] { width:100%;max-width:100%;flex-wrap:wrap;overflow:visible }
+</style>
+
+<style>
+/* Updated reference: help banner removed throughout the prototype. */
+.help { display:none!important }
+#cb-screen:not([data-task-review])>.submitted-layout { margin-top:40px }
+#cb-screen .task-outcome-banner { background:#f0f1f2;gap:10px;padding:16px 16px 16px 12px }
+#cb-screen .task-outcome-banner p:first-child { font-size:18px;line-height:24px }
+#cb-screen .task-outcome-banner p:last-child { font-size:14px;line-height:18px }
+#cb-screen .task-outcome-banner small { color:rgb(0 0 0 / 60%);margin-top:8px;margin-bottom:4px }
+#cb-screen[data-review-outcome] #cb-review-tabs { display:block }
+</style>
+
+<style>
+#approver-screen .task-outcome-banner,#approver-screen>.approver-cb-message { background:#f0f1f2;gap:10px;padding:16px 16px 16px 12px;border-radius:16px }
+#approver-screen>.approver-cb-message { margin-top:40px;margin-bottom:24px }
+#approver-screen .task-outcome-banner p:first-child,#approver-screen>.approver-cb-message p { font-size:18px;line-height:24px }
+#approver-screen .task-outcome-banner p:last-child,#approver-screen>.approver-cb-message span { font-size:14px;line-height:18px }
+#approver-screen .task-outcome-banner small,#approver-screen>.approver-cb-message small { display:block;font-size:12px;line-height:14px;color:rgb(0 0 0 / 60%);margin:8px 0 4px }
+</style>
+
+<style>
+#employee-screen .task-outcome-banner {background:#f0f1f2;gap:10px;padding:16px 16px 16px 12px}
+#employee-screen .task-outcome-banner small {color:rgb(0 0 0 / 60%)}
+</style>
+
+<!-- prototype-release:73943a8ac625c687 -->
