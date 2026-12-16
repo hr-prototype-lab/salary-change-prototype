@@ -220,7 +220,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 .cancelled-message span { white-space:pre-wrap;overflow-wrap:anywhere }
 .cancel-request-modal [data-part="supporting-text"] { width:100%;text-align:left;justify-content:flex-start }
 </style>
-<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=d92967dae66ad245">
+<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=ef5b934713555667">
 </head>
 <body>
 <aside class="portal-header" aria-label="Меню Сферы">
@@ -246,7 +246,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 <span class="rail-item" title="сервисы" aria-label="сервисы"><img class="rail-icon rail-icon-16" src="salary-menu/6435f.svg" alt=""></span>
 </div>
 </aside>
-<nav id="prototype-switcher" aria-label="Ветка прототипа"><button type="button" data-branch="initiator" aria-pressed="true">инициатор</button><button type="button" data-branch="cb" aria-pressed="false">C&amp;B</button><button type="button" data-branch="approver" aria-pressed="false">доп. согласующий</button><div id="mobile-role-segment"></div></nav>
+<nav id="prototype-switcher" aria-label="Ветка прототипа"><button type="button" data-branch="initiator" aria-pressed="true">инициатор</button><button type="button" data-branch="cb" aria-pressed="false">C&amp;B</button><button type="button" data-branch="approver" aria-pressed="false">доп. согласующий</button><button type="button" data-branch="employee" aria-pressed="false">сотрудник</button><div id="mobile-role-segment"></div></nav>
 <section id="branch-preview" hidden><h1></h1><p>экраны этой ветки пока не подключены</p></section>
 <main>
 <header class="page-head"><button id="mobile-back" type="button" aria-label="назад к выбору сотрудника"><img src="salary-sphere/arrow-left.svg" width="24" height="24" alt=""></button><div id="initiator-breadcrumbs"></div><h1>изменение оклада для офисных сотрудников</h1><p id="subtitle">выберите сотрудника, чей оклад хотите изменить</p></header>
@@ -257,7 +257,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 <form id="request" hidden>
   <div class="salary-layout">
     <div class="salary-fields">
-      <div class="person submitted-person"><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · ЭКДО</small></div><button id="employee-edit" type="button" aria-label="изменить сотрудника"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div class="person submitted-person"><span class="employee-label">сотрудник</span><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · занятость 100% · ЭКДО</small></div><button id="employee-edit" type="button" aria-label="изменить сотрудника"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M17.1833 3.90666C17.3919 3.69811 17.7309 3.69811 17.9394 3.90666L20.0944 6.06159C20.3029 6.27013 20.3029 6.6091 20.0944 6.81766L20.0944 6.81771L18.2227 8.68902L15.3118 5.77815L17.1833 3.90666ZM13.7584 5.21031C13.7451 5.22183 13.7322 5.2339 13.7195 5.24651C13.7069 5.25912 13.6949 5.27207 13.6833 5.28532L2.84733 16.1213L2.84656 16.1221C2.46302 16.504 2.24951 17.022 2.24951 17.5608V21.0002C2.24951 21.4145 2.5853 21.7502 2.99951 21.7502H6.43892C6.97765 21.7502 7.49548 21.5368 7.87736 21.1535L7.87841 21.1524L18.7378 10.2952C18.743 10.2903 18.7481 10.2853 18.7532 10.2802C18.7583 10.2751 18.7632 10.27 18.7681 10.2648L21.155 7.87842L21.155 7.87837C21.9494 7.08403 21.9494 5.79527 21.155 5.00093L19.0001 2.846C18.2058 2.05166 16.917 2.05166 16.1227 2.846L13.7584 5.21031ZM17.162 9.74957L6.81639 20.0931L6.81492 20.0946C6.71603 20.194 6.58114 20.2502 6.43892 20.2502H3.74951V17.5608C3.74951 17.4186 3.80573 17.2837 3.90515 17.1848L3.90657 17.1834L14.2512 6.83881L17.162 9.74957Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg></button></div>
       <label class="field"><span>причина изменения</span><select id="reason" required><option value="">причина изменения</option><option>удержание сотрудника</option><option>соблюдение условий приёма или перевода</option><option>другое</option></select></label>
@@ -286,8 +286,8 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
         <tr><th scope="row">годовая премия</th><td>5%</td><td class="future" hidden data-out="annualBonus"></td></tr>
         <tr><th scope="row">сумма премий</th><td>20%</td><td class="future" hidden data-out="totalBonus"></td></tr>
         <tr><th scope="row">сдельное премирование</th><td>не применяется</td><td class="future" hidden data-out="piecework"></td></tr>
-        <tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td class="future" hidden data-out="budget"></td></tr>
         <tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td class="future" hidden><span class="pay-amount" data-out="income"></span><small data-growth="income"></small></td></tr>
+        <tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td class="future" hidden data-out="budget"></td></tr>
       </tbody></table></div>
     </div>
   </div>
@@ -301,7 +301,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     <div class="submitted-content">
       <div id="submitted-tabs"></div>
       <div id="submitted-main-panel">
-      <div class="person submitted-person"><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · ЭКДО</small></div></div>
+      <div class="person submitted-person"><span class="employee-label">сотрудник</span><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · занятость 100% · ЭКДО</small></div></div>
       <dl class="submitted-data submitted-main-data"><div><dt>причина изменения</dt><dd id="submitted-reason"></dd></div><div><dt>дата изменения</dt><dd id="submitted-date"></dd></div><div><dt>комментарий</dt><dd id="submitted-comment"></dd></div></dl>
       <div class="submitted-pay"><div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="review-pay-toggle" type="button" aria-pressed="false" aria-controls="review-pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M1.46969 1.46967C1.76258 1.17678 2.23745 1.17678 2.53035 1.46967L22.5303 21.4697C22.8232 21.7626 22.8232 22.2374 22.5303 22.5303C22.2375 22.8232 21.7626 22.8232 21.4697 22.5303L17.3626 18.4232C16.0753 19.1017 14.6693 19.5306 13.2189 19.6852C11.5788 19.8599 9.92032 19.6799 8.35598 19.1572C6.79164 18.6346 5.35802 17.7815 4.15241 16.656C2.94681 15.5304 1.99741 14.1587 1.36865 12.6339C1.36525 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36525 11.3743 1.36865 11.3661C2.19541 9.36115 3.56949 7.63706 5.32505 6.38569L1.46969 2.53033C1.17679 2.23744 1.17679 1.76256 1.46969 1.46967ZM6.4028 7.46344C4.78197 8.55823 3.51407 10.1072 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.3089 13.3978 4.13198 14.5848 5.17604 15.5595C6.2244 16.5383 7.47102 17.28 8.83132 17.7345C10.1916 18.189 11.6338 18.3456 13.0599 18.1936C14.1655 18.0758 15.2414 17.7747 16.2441 17.3047L14.0678 15.1284C13.4494 15.5372 12.7189 15.7565 11.9673 15.75C10.9841 15.7414 10.0435 15.3471 9.34823 14.6518C8.65295 13.9565 8.25857 13.016 8.25002 12.0327C8.24349 11.2812 8.46279 10.5506 8.87157 9.93222L6.4028 7.46344ZM9.96964 11.0303C9.82346 11.3363 9.74697 11.6743 9.74997 12.0197C9.75509 12.6096 9.99172 13.174 10.4089 13.5911C10.8261 14.0083 11.3904 14.2449 11.9803 14.2501C12.3257 14.2531 12.6637 14.1766 12.9697 14.0304L9.96964 11.0303ZM17.0623 7.12491C15.1803 6.02055 12.9885 5.56251 10.8218 5.82073C10.4105 5.86975 10.0373 5.57605 9.98829 5.16475C9.93927 4.75345 10.233 4.38029 10.6443 4.33127C13.1363 4.03429 15.657 4.56108 17.8215 5.83119C19.986 7.1013 21.6753 9.04492 22.6314 11.3652C22.6332 11.3695 22.6349 11.3738 22.6366 11.3781C22.6381 11.382 22.6397 11.386 22.6411 11.39C22.787 11.7829 22.787 12.2151 22.6411 12.608C22.638 12.6164 22.6348 12.6247 22.6314 12.633C22.2382 13.5862 21.7186 14.4821 21.0866 15.2967C20.8327 15.624 20.3615 15.6835 20.0343 15.4296C19.707 15.1757 19.6475 14.7045 19.9015 14.3773C20.4474 13.6736 20.8969 12.9001 21.2379 12.0774C21.2547 12.0264 21.2547 11.9715 21.2379 11.9206C20.4053 9.91019 18.9393 8.22631 17.0623 7.12491Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
@@ -330,24 +330,24 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 <path d="M12 2.75C6.89137 2.75 2.75 6.89137 2.75 12C2.75 17.1086 6.89137 21.25 12 21.25C17.1086 21.25 21.25 17.1086 21.25 12C21.25 6.89137 17.1086 2.75 12 2.75ZM1.25 12C1.25 6.06294 6.06294 1.25 12 1.25C17.9371 1.25 22.75 6.06294 22.75 12C22.75 17.9371 17.9371 22.75 12 22.75C6.06294 22.75 1.25 17.9371 1.25 12ZM10.1779 11C10.1779 10.546 10.546 10.1779 11 10.1779H12.5037C12.9578 10.1779 13.3258 10.546 13.3258 11V15.1779H14C14.454 15.1779 14.8221 15.546 14.8221 16C14.8221 16.454 14.454 16.8221 14 16.8221L12.5037 16.8221L11 16.8221C10.546 16.8221 10.1779 16.454 10.1779 16C10.1779 15.546 10.546 15.1779 11 15.1779H11.6817V11.8221H11C10.546 11.8221 10.1779 11.454 10.1779 11ZM12 8.5C12.6904 8.5 13.25 7.94036 13.25 7.25C13.25 6.55964 12.6904 6 12 6C11.3096 6 10.75 6.55964 10.75 7.25C10.75 7.94036 11.3096 8.5 12 8.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
 </svg>появились вопросы?</strong><small>ознакомьтесь с инструкцией</small></div><button id="cb-help-open" type="button">посмотреть инструкцию</button></div>
   <div class="submitted-layout">
-    <div class="cb-content">
-      <div class="person submitted-person"><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · ЭКДО</small></div></div>
+    <div class="cb-content"><div id="cb-review-tabs" hidden></div><div id="cb-review-main">
+      <div class="person submitted-person"><span class="employee-label">сотрудник</span><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · занятость 100% · ЭКДО</small></div></div>
       <dl class="submitted-data cb-department-path"><div><dt>полный путь до подразделения</dt><dd>X5 RG・Торговая сеть Пятерочка・Территория Волга・Центральный офис Территории Волга・Управление маркетинга</dd></div></dl>
       <div id="cb-main-data"></div>
       <section class="submitted-pay"><div class="cb-pay-heading"><div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="cb-pay-toggle" type="button" aria-pressed="false" aria-controls="cb-pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M1.46969 1.46967C1.76258 1.17678 2.23745 1.17678 2.53035 1.46967L22.5303 21.4697C22.8232 21.7626 22.8232 22.2374 22.5303 22.5303C22.2375 22.8232 21.7626 22.8232 21.4697 22.5303L17.3626 18.4232C16.0753 19.1017 14.6693 19.5306 13.2189 19.6852C11.5788 19.8599 9.92032 19.6799 8.35598 19.1572C6.79164 18.6346 5.35802 17.7815 4.15241 16.656C2.94681 15.5304 1.99741 14.1587 1.36865 12.6339C1.36525 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36525 11.3743 1.36865 11.3661C2.19541 9.36115 3.56949 7.63706 5.32505 6.38569L1.46969 2.53033C1.17679 2.23744 1.17679 1.76256 1.46969 1.46967ZM6.4028 7.46344C4.78197 8.55823 3.51407 10.1072 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.3089 13.3978 4.13198 14.5848 5.17604 15.5595C6.2244 16.5383 7.47102 17.28 8.83132 17.7345C10.1916 18.189 11.6338 18.3456 13.0599 18.1936C14.1655 18.0758 15.2414 17.7747 16.2441 17.3047L14.0678 15.1284C13.4494 15.5372 12.7189 15.7565 11.9673 15.75C10.9841 15.7414 10.0435 15.3471 9.34823 14.6518C8.65295 13.9565 8.25857 13.016 8.25002 12.0327C8.24349 11.2812 8.46279 10.5506 8.87157 9.93222L6.4028 7.46344ZM9.96964 11.0303C9.82346 11.3363 9.74697 11.6743 9.74997 12.0197C9.75509 12.6096 9.99172 13.174 10.4089 13.5911C10.8261 14.0083 11.3904 14.2449 11.9803 14.2501C12.3257 14.2531 12.6637 14.1766 12.9697 14.0304L9.96964 11.0303ZM17.0623 7.12491C15.1803 6.02055 12.9885 5.56251 10.8218 5.82073C10.4105 5.86975 10.0373 5.57605 9.98829 5.16475C9.93927 4.75345 10.233 4.38029 10.6443 4.33127C13.1363 4.03429 15.657 4.56108 17.8215 5.83119C19.986 7.1013 21.6753 9.04492 22.6314 11.3652C22.6332 11.3695 22.6349 11.3738 22.6366 11.3781C22.6381 11.382 22.6397 11.386 22.6411 11.39C22.787 11.7829 22.787 12.2151 22.6411 12.608C22.638 12.6164 22.6348 12.6247 22.6314 12.633C22.2382 13.5862 21.7186 14.4821 21.0866 15.2967C20.8327 15.624 20.3615 15.6835 20.0343 15.4296C19.707 15.1757 19.6475 14.7045 19.9015 14.3773C20.4474 13.6736 20.8969 12.9001 21.2379 12.0774C21.2547 12.0264 21.2547 11.9715 21.2379 11.9206C20.4053 9.91019 18.9393 8.22631 17.0623 7.12491Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg><svg aria-hidden="true" data-eye="show" hidden width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 5.75061C10.0196 5.75061 8.08376 6.33865 6.43794 7.44018C4.79701 8.53843 3.51806 10.0978 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.51806 13.9022 4.79701 15.4616 6.43794 16.5598C8.08376 17.6613 10.0196 18.2494 12 18.2494C13.9804 18.2494 15.9163 17.6613 17.5621 16.5598C19.203 15.4616 20.482 13.9022 21.2379 12.0784C21.2547 12.0275 21.2547 11.9725 21.2379 11.9216C20.482 10.0978 19.203 8.53843 17.5621 7.44018C15.9163 6.33865 13.9804 5.75061 12 5.75061ZM5.60363 6.19361C7.49632 4.92685 9.72253 4.25061 12 4.25061C14.2775 4.25061 16.5037 4.92685 18.3964 6.19361C20.2891 7.46037 21.763 9.26059 22.6314 11.366C22.6348 11.3743 22.638 11.3826 22.6411 11.391C22.787 11.7839 22.787 12.2161 22.6411 12.609C22.638 12.6174 22.6348 12.6257 22.6314 12.6339C21.763 14.7394 20.2891 16.5396 18.3964 17.8064C16.5037 19.0731 14.2775 19.7494 12 19.7494C9.72253 19.7494 7.49632 19.0731 5.60363 17.8064C3.71094 16.5396 2.237 14.7394 1.36867 12.6339C1.36526 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36526 11.3743 1.36867 11.366C2.237 9.26059 3.71094 7.46037 5.60363 6.19361ZM12 9.74999C10.7574 9.74999 9.75002 10.7574 9.75002 12C9.75002 13.2426 10.7574 14.25 12 14.25C13.2427 14.25 14.25 13.2426 14.25 12C14.25 10.7574 13.2427 9.74999 12 9.74999ZM8.25002 12C8.25002 9.92893 9.92895 8.24999 12 8.24999C14.0711 8.24999 15.75 9.92893 15.75 12C15.75 14.0711 14.0711 15.75 12 15.75C9.92895 15.75 8.25002 14.0711 8.25002 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
-</svg></button></div><button type="button" id="cb-edit" class="cb-edit"><img src="salary-sphere/edit.svg" alt="" width="16" height="16">изменить</button></div><table id="cb-pay-table"><thead><tr><th>показатель</th><th>текущие условия<small>(до 2 сентября)</small></th><th>новые условия<small>(со 2 сентября)</small></th></tr></thead><tbody><tr><th scope="row">оклад без РК СН</th><td><span class="pay-amount">100 000 ₽</span></td><td><span class="pay-amount">120 000 ₽</span><small>+20%</small></td></tr><tr><th scope="row">районный коэффициент</th><td>10%</td><td>10%</td></tr><tr><th scope="row">северная надбавка</th><td>20%</td><td>20%</td></tr><tr><th scope="row">оклад с РК СН</th><td><span class="pay-amount">125 000 ₽</span></td><td><span class="pay-amount">144 000 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">квартальная премия</th><td>15%</td><td>15%</td></tr><tr><th scope="row">годовая премия</th><td>5%</td><td>5%</td></tr><tr><th scope="row">сумма премий</th><td>20%</td><td>20%</td></tr><tr><th scope="row">сдельное премирование</th><td>не применяется</td><td>не применяется</td></tr><tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td>Capex/Opex</td></tr><tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td><span class="pay-amount">172 800 ₽</span><small>+15,2%</small></td></tr></tbody></table></section>
+</svg></button></div><button type="button" id="cb-edit" class="cb-edit"><img src="salary-sphere/edit.svg" alt="" width="16" height="16">изменить</button></div><table id="cb-pay-table"><thead><tr><th>показатель</th><th>текущие условия<small>(до 2 сентября)</small></th><th>новые условия<small>(со 2 сентября)</small></th></tr></thead><tbody><tr><th scope="row">оклад без РК СН</th><td><span class="pay-amount">100 000 ₽</span></td><td><span class="pay-amount">120 000 ₽</span><small>+20%</small></td></tr><tr><th scope="row">районный коэффициент</th><td>10%</td><td>10%</td></tr><tr><th scope="row">северная надбавка</th><td>20%</td><td>20%</td></tr><tr><th scope="row">оклад с РК СН</th><td><span class="pay-amount">125 000 ₽</span></td><td><span class="pay-amount">144 000 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">квартальная премия</th><td>15%</td><td>15%</td></tr><tr><th scope="row">годовая премия</th><td>5%</td><td>5%</td></tr><tr><th scope="row">сумма премий</th><td>20%</td><td>20%</td></tr><tr><th scope="row">сдельное премирование</th><td>не применяется</td><td>не применяется</td></tr><tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td><span class="pay-amount">172 800 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td>Capex/Opex</td></tr></tbody></table></section>
       <section class="cb-documents" id="cb-file-picker"></section>
       <dl class="submitted-data cb-initiator-comment"><div><dt>комментарий инициатора</dt><dd>тут будет комментарий, если инициатор его оставит</dd></div></dl>
       <div id="cb-comment" class="kit-field"></div>
-    </div>
+    </div><div id="cb-review-history" hidden><h2>история изменений</h2><p>задача согласована</p></div></div>
     <aside class="request-info"><dl class="submitted-data">
       <div><dt>номер заявки</dt><dd>475935</dd></div>
       <div><dt>дата создания</dt><dd>2 октября, 13:44</dd></div>
       <div><dt>срок принятия решения</dt><dd>12 декабря, 20:17</dd></div>
-      <div><dt>статус</dt><dd class="request-status">● на согласовании</dd></div>
+      <div><dt>статус</dt><dd class="request-status">на согласовании</dd></div>
       <div><dt>инициатор</dt><dd class="initiator"><span class="initiator-avatar"><img src="salary-sphere/initiator.svg" alt=""></span><span>Семёнов Юрий Михайлович<small>2094934</small></span></dd></div>
     </dl></aside>
   </div>
@@ -364,23 +364,21 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 <section class="approver-cb-message"><img src="salary-sphere/approver-comment.svg" width="24" height="24" alt=""><div><p>комментарий сотрудника C&amp;B</p><small>12 апреля, 16:48</small><span id="approver-forward-comment">требуется дополнительное согласование</span></div></section>
   <div class="submitted-layout">
     <div class="cb-content"><div id="approver-tabs"></div><div id="approver-main-panel">
-      <div class="person submitted-person"><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · ЭКДО</small></div></div>
-      <dl class="submitted-data"><div><dt>причина изменения</dt><dd>соблюдение условий приёма или перевода</dd></div><div><dt>дата изменения</dt><dd>2 сентября</dd></div></dl>
+      <div class="person submitted-person"><span class="employee-label">сотрудник</span><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · занятость 100% · ЭКДО</small></div></div>
+      <dl class="submitted-data"><div><dt>причина изменения</dt><dd>соблюдение условий приёма или перевода</dd></div><div><dt>дата изменения</dt><dd>2 сентября</dd></div><div><dt>комментарий инициатора</dt><dd>тут будет комментарий, если инициатор его оставит</dd></div><div><dt>комментарий C&amp;B</dt><dd>тут будет комментарий, если сотрудник C&amp;B его оставит</dd></div></dl>
       <section class="submitted-pay"><div class="cb-pay-heading"><div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="approver-pay-toggle" type="button" aria-pressed="false" aria-controls="approver-pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M1.46969 1.46967C1.76258 1.17678 2.23745 1.17678 2.53035 1.46967L22.5303 21.4697C22.8232 21.7626 22.8232 22.2374 22.5303 22.5303C22.2375 22.8232 21.7626 22.8232 21.4697 22.5303L17.3626 18.4232C16.0753 19.1017 14.6693 19.5306 13.2189 19.6852C11.5788 19.8599 9.92032 19.6799 8.35598 19.1572C6.79164 18.6346 5.35802 17.7815 4.15241 16.656C2.94681 15.5304 1.99741 14.1587 1.36865 12.6339C1.36525 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36525 11.3743 1.36865 11.3661C2.19541 9.36115 3.56949 7.63706 5.32505 6.38569L1.46969 2.53033C1.17679 2.23744 1.17679 1.76256 1.46969 1.46967ZM6.4028 7.46344C4.78197 8.55823 3.51407 10.1072 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.3089 13.3978 4.13198 14.5848 5.17604 15.5595C6.2244 16.5383 7.47102 17.28 8.83132 17.7345C10.1916 18.189 11.6338 18.3456 13.0599 18.1936C14.1655 18.0758 15.2414 17.7747 16.2441 17.3047L14.0678 15.1284C13.4494 15.5372 12.7189 15.7565 11.9673 15.75C10.9841 15.7414 10.0435 15.3471 9.34823 14.6518C8.65295 13.9565 8.25857 13.016 8.25002 12.0327C8.24349 11.2812 8.46279 10.5506 8.87157 9.93222L6.4028 7.46344ZM9.96964 11.0303C9.82346 11.3363 9.74697 11.6743 9.74997 12.0197C9.75509 12.6096 9.99172 13.174 10.4089 13.5911C10.8261 14.0083 11.3904 14.2449 11.9803 14.2501C12.3257 14.2531 12.6637 14.1766 12.9697 14.0304L9.96964 11.0303ZM17.0623 7.12491C15.1803 6.02055 12.9885 5.56251 10.8218 5.82073C10.4105 5.86975 10.0373 5.57605 9.98829 5.16475C9.93927 4.75345 10.233 4.38029 10.6443 4.33127C13.1363 4.03429 15.657 4.56108 17.8215 5.83119C19.986 7.1013 21.6753 9.04492 22.6314 11.3652C22.6332 11.3695 22.6349 11.3738 22.6366 11.3781C22.6381 11.382 22.6397 11.386 22.6411 11.39C22.787 11.7829 22.787 12.2151 22.6411 12.608C22.638 12.6164 22.6348 12.6247 22.6314 12.633C22.2382 13.5862 21.7186 14.4821 21.0866 15.2967C20.8327 15.624 20.3615 15.6835 20.0343 15.4296C19.707 15.1757 19.6475 14.7045 19.9015 14.3773C20.4474 13.6736 20.8969 12.9001 21.2379 12.0774C21.2547 12.0264 21.2547 11.9715 21.2379 11.9206C20.4053 9.91019 18.9393 8.22631 17.0623 7.12491Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg><svg aria-hidden="true" data-eye="show" hidden width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 5.75061C10.0196 5.75061 8.08376 6.33865 6.43794 7.44018C4.79701 8.53843 3.51806 10.0978 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.51806 13.9022 4.79701 15.4616 6.43794 16.5598C8.08376 17.6613 10.0196 18.2494 12 18.2494C13.9804 18.2494 15.9163 17.6613 17.5621 16.5598C19.203 15.4616 20.482 13.9022 21.2379 12.0784C21.2547 12.0275 21.2547 11.9725 21.2379 11.9216C20.482 10.0978 19.203 8.53843 17.5621 7.44018C15.9163 6.33865 13.9804 5.75061 12 5.75061ZM5.60363 6.19361C7.49632 4.92685 9.72253 4.25061 12 4.25061C14.2775 4.25061 16.5037 4.92685 18.3964 6.19361C20.2891 7.46037 21.763 9.26059 22.6314 11.366C22.6348 11.3743 22.638 11.3826 22.6411 11.391C22.787 11.7839 22.787 12.2161 22.6411 12.609C22.638 12.6174 22.6348 12.6257 22.6314 12.6339C21.763 14.7394 20.2891 16.5396 18.3964 17.8064C16.5037 19.0731 14.2775 19.7494 12 19.7494C9.72253 19.7494 7.49632 19.0731 5.60363 17.8064C3.71094 16.5396 2.237 14.7394 1.36867 12.6339C1.36526 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36526 11.3743 1.36867 11.366C2.237 9.26059 3.71094 7.46037 5.60363 6.19361ZM12 9.74999C10.7574 9.74999 9.75002 10.7574 9.75002 12C9.75002 13.2426 10.7574 14.25 12 14.25C13.2427 14.25 14.25 13.2426 14.25 12C14.25 10.7574 13.2427 9.74999 12 9.74999ZM8.25002 12C8.25002 9.92893 9.92895 8.24999 12 8.24999C14.0711 8.24999 15.75 9.92893 15.75 12C15.75 14.0711 14.0711 15.75 12 15.75C9.92895 15.75 8.25002 14.0711 8.25002 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
-</svg></button></div></div><table id="approver-pay-table"><thead><tr><th>показатель</th><th>текущие условия<small>(до 2 сентября)</small></th><th>новые условия<small>(со 2 сентября)</small></th></tr></thead><tbody><tr><th scope="row">оклад без РК СН</th><td><span class="pay-amount">100 000 ₽</span></td><td><span class="pay-amount">120 000 ₽</span><small>+20%</small></td></tr><tr><th scope="row">районный коэффициент</th><td>10%</td><td>10%</td></tr><tr><th scope="row">северная надбавка</th><td>20%</td><td>20%</td></tr><tr><th scope="row">оклад с РК СН</th><td><span class="pay-amount">125 000 ₽</span></td><td><span class="pay-amount">144 000 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">квартальная премия</th><td>15%</td><td>15%</td></tr><tr><th scope="row">годовая премия</th><td>5%</td><td>5%</td></tr><tr><th scope="row">сумма премий</th><td>20%</td><td>20%</td></tr><tr><th scope="row">сдельное премирование</th><td>не применяется</td><td>не применяется</td></tr><tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td>Capex/Opex</td></tr><tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td><span class="pay-amount">172 800 ₽</span><small>+15,2%</small></td></tr></tbody></table></section>
+</svg></button></div></div><table id="approver-pay-table"><thead><tr><th>показатель</th><th>текущие условия<small>(до 2 сентября)</small></th><th>новые условия<small>(со 2 сентября)</small></th></tr></thead><tbody><tr><th scope="row">оклад без РК СН</th><td><span class="pay-amount">100 000 ₽</span></td><td><span class="pay-amount">120 000 ₽</span><small>+20%</small></td></tr><tr><th scope="row">районный коэффициент</th><td>10%</td><td>10%</td></tr><tr><th scope="row">северная надбавка</th><td>20%</td><td>20%</td></tr><tr><th scope="row">оклад с РК СН</th><td><span class="pay-amount">125 000 ₽</span></td><td><span class="pay-amount">144 000 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">квартальная премия</th><td>15%</td><td>15%</td></tr><tr><th scope="row">годовая премия</th><td>5%</td><td>5%</td></tr><tr><th scope="row">сумма премий</th><td>20%</td><td>20%</td></tr><tr><th scope="row">сдельное премирование</th><td>не применяется</td><td>не применяется</td></tr><tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td><span class="pay-amount">172 800 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td>Capex/Opex</td></tr></tbody></table></section>
       <section class="cb-documents" id="approver-file-picker"></section>
-      <dl class="submitted-data cb-initiator-comment"><div><dt>комментарий инициатора</dt><dd>тут будет комментарий, если инициатор его оставит</dd></div></dl>
-      <dl class="submitted-data cb-initiator-comment"><div><dt>комментарий C&amp;B</dt><dd>тут будет комментарий, если сотрудник C&amp;B его оставит</dd></div></dl>
 </div><div id="approver-history" hidden><h2>история изменений</h2><p>12 апреля, 16:48</p><p>задача отправлена на дополнительное согласование</p></div>
     </div>
     <aside class="request-info"><dl class="submitted-data">
       <div><dt>номер заявки</dt><dd>475935</dd></div>
       <div><dt>дата создания</dt><dd>2 октября, 13:44</dd></div>
       <div><dt>срок принятия решения</dt><dd>12 декабря, 20:17</dd></div>
-      <div><dt>статус</dt><dd class="request-status">● на согласовании</dd></div>
+      <div><dt>статус</dt><dd class="request-status">на согласовании</dd></div>
       <div><dt>инициатор</dt><dd class="initiator"><span class="initiator-avatar"><img src="salary-sphere/initiator.svg" alt=""></span><span>Семёнов Юрий Михайлович<small>2094934</small></span></dd></div>
     </dl></aside>
   </div>
@@ -389,6 +387,34 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     
   </div></footer>
 </main>
+<main id="employee-screen" hidden aria-label="Задача сотрудника">
+<header class="page-head"><div id="employee-breadcrumbs" class="role-breadcrumbs"></div><h1>подписать заявление о согласии на изменение должностного оклада</h1></header>
+<div id="employee-outcome"></div>
+<div class="submitted-layout"><div class="employee-content">
+<div id="employee-tabs" hidden></div>
+<div id="employee-main-panel"><dl class="submitted-data">
+<div><dt>штатная должность</dt><dd>менеджер по закупкам・907365</dd></div>
+<div><dt>типовая должность</dt><dd>менеджер по закупкам・078372</dd></div>
+<div><dt>причина изменения</dt><dd>соблюдение условий приёма или перевода</dd></div>
+<div><dt>дата изменения</dt><dd>2 сентября</dd></div>
+</dl><section class="submitted-pay"><div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="employee-pay-toggle" type="button" aria-pressed="false" aria-controls="employee-pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1.46969 1.46967C1.76258 1.17678 2.23745 1.17678 2.53035 1.46967L22.5303 21.4697C22.8232 21.7626 22.8232 22.2374 22.5303 22.5303C22.2375 22.8232 21.7626 22.8232 21.4697 22.5303L17.3626 18.4232C16.0753 19.1017 14.6693 19.5306 13.2189 19.6852C11.5788 19.8599 9.92032 19.6799 8.35598 19.1572C6.79164 18.6346 5.35802 17.7815 4.15241 16.656C2.94681 15.5304 1.99741 14.1587 1.36865 12.6339C1.36525 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36525 11.3743 1.36865 11.3661C2.19541 9.36115 3.56949 7.63706 5.32505 6.38569L1.46969 2.53033C1.17679 2.23744 1.17679 1.76256 1.46969 1.46967ZM6.4028 7.46344C4.78197 8.55823 3.51407 10.1072 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.3089 13.3978 4.13198 14.5848 5.17604 15.5595C6.2244 16.5383 7.47102 17.28 8.83132 17.7345C10.1916 18.189 11.6338 18.3456 13.0599 18.1936C14.1655 18.0758 15.2414 17.7747 16.2441 17.3047L14.0678 15.1284C13.4494 15.5372 12.7189 15.7565 11.9673 15.75C10.9841 15.7414 10.0435 15.3471 9.34823 14.6518C8.65295 13.9565 8.25857 13.016 8.25002 12.0327C8.24349 11.2812 8.46279 10.5506 8.87157 9.93222L6.4028 7.46344ZM9.96964 11.0303C9.82346 11.3363 9.74697 11.6743 9.74997 12.0197C9.75509 12.6096 9.99172 13.174 10.4089 13.5911C10.8261 14.0083 11.3904 14.2449 11.9803 14.2501C12.3257 14.2531 12.6637 14.1766 12.9697 14.0304L9.96964 11.0303ZM17.0623 7.12491C15.1803 6.02055 12.9885 5.56251 10.8218 5.82073C10.4105 5.86975 10.0373 5.57605 9.98829 5.16475C9.93927 4.75345 10.233 4.38029 10.6443 4.33127C13.1363 4.03429 15.657 4.56108 17.8215 5.83119C19.986 7.1013 21.6753 9.04492 22.6314 11.3652C22.6332 11.3695 22.6349 11.3738 22.6366 11.3781C22.6381 11.382 22.6397 11.386 22.6411 11.39C22.787 11.7829 22.787 12.2151 22.6411 12.608C22.638 12.6164 22.6348 12.6247 22.6314 12.633C22.2382 13.5862 21.7186 14.4821 21.0866 15.2967C20.8327 15.624 20.3615 15.6835 20.0343 15.4296C19.707 15.1757 19.6475 14.7045 19.9015 14.3773C20.4474 13.6736 20.8969 12.9001 21.2379 12.0774C21.2547 12.0264 21.2547 11.9715 21.2379 11.9206C20.4053 9.91019 18.9393 8.22631 17.0623 7.12491Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</svg><svg aria-hidden="true" data-eye="show" hidden width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 5.75061C10.0196 5.75061 8.08376 6.33865 6.43794 7.44018C4.79701 8.53843 3.51806 10.0978 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.51806 13.9022 4.79701 15.4616 6.43794 16.5598C8.08376 17.6613 10.0196 18.2494 12 18.2494C13.9804 18.2494 15.9163 17.6613 17.5621 16.5598C19.203 15.4616 20.482 13.9022 21.2379 12.0784C21.2547 12.0275 21.2547 11.9725 21.2379 11.9216C20.482 10.0978 19.203 8.53843 17.5621 7.44018C15.9163 6.33865 13.9804 5.75061 12 5.75061ZM5.60363 6.19361C7.49632 4.92685 9.72253 4.25061 12 4.25061C14.2775 4.25061 16.5037 4.92685 18.3964 6.19361C20.2891 7.46037 21.763 9.26059 22.6314 11.366C22.6348 11.3743 22.638 11.3826 22.6411 11.391C22.787 11.7839 22.787 12.2161 22.6411 12.609C22.638 12.6174 22.6348 12.6257 22.6314 12.6339C21.763 14.7394 20.2891 16.5396 18.3964 17.8064C16.5037 19.0731 14.2775 19.7494 12 19.7494C9.72253 19.7494 7.49632 19.0731 5.60363 17.8064C3.71094 16.5396 2.237 14.7394 1.36867 12.6339C1.36526 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36526 11.3743 1.36867 11.366C2.237 9.26059 3.71094 7.46037 5.60363 6.19361ZM12 9.74999C10.7574 9.74999 9.75002 10.7574 9.75002 12C9.75002 13.2426 10.7574 14.25 12 14.25C13.2427 14.25 14.25 13.2426 14.25 12C14.25 10.7574 13.2427 9.74999 12 9.74999ZM8.25002 12C8.25002 9.92893 9.92895 8.24999 12 8.24999C14.0711 8.24999 15.75 9.92893 15.75 12C15.75 14.0711 14.0711 15.75 12 15.75C9.92895 15.75 8.25002 14.0711 8.25002 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</svg></button></div><table id="employee-pay-table"><thead><tr><th>показатель</th><th>текущие условия<small>(до 2 сентября)</small></th><th>новые условия<small>(со 2 сентября)</small></th></tr></thead><tbody><tr><th scope="row">оклад без РК СН</th><td><span class="pay-amount">120 000 ₽</span></td><td><span class="pay-amount">100 000 ₽</span><small data-negative>−16,67%</small></td></tr><tr><th scope="row">районный коэффициент</th><td>10%</td><td>10%</td></tr><tr><th scope="row">северная надбавка</th><td>20%</td><td>20%</td></tr><tr><th scope="row">оклад с РК СН</th><td><span class="pay-amount">144 000 ₽</span></td><td><span class="pay-amount">125 000 ₽</span><small data-negative>−13,19%</small></td></tr><tr><th scope="row">сдельное премирование</th><td>не применяется</td><td>не применяется</td></tr><tr><th scope="row">квартальная премия</th><td>15%</td><td>15%</td></tr><tr><th scope="row">годовая премия</th><td>5%</td><td>5%</td></tr><tr><th scope="row">сумма премий</th><td>20%</td><td>20%</td></tr></tbody></table></section></div>
+<div id="employee-document" hidden><div id="employee-document-tools"></div><div class="employee-document-paper"><img src="salary-sphere/employee-consent.png" alt="Заявление о согласии на изменение должностного оклада"></div></div>
+<div id="employee-history" hidden><h2>история изменений</h2><p id="employee-history-text"></p></div>
+</div><aside class="request-info"><dl class="submitted-data">
+      <div><dt>номер задачи</dt><dd>475935</dd></div>
+      <div><dt>дата создания</dt><dd>2 октября, 13:44</dd></div>
+      <div><dt>срок принятия решения</dt><dd>12 декабря, 20:17</dd></div>
+      <div><dt>статус</dt><dd class="request-status">на подписании</dd></div>
+      <div><dt>инициатор</dt><dd class="initiator"><span class="initiator-avatar"><img src="salary-sphere/initiator.svg" alt=""></span><span>Семёнов Юрий Михайлович<small>2094934</small></span></dd></div>
+    </dl></aside></div>
+<footer><div class="footer-actions" id="employee-footer-controls"></div></footer>
+<div id="employee-flow-controls"></div>
+</main>
+<section id="task-success" hidden aria-labelledby="task-success-title"><div class="task-success-content"><img src="salary-sphere/send-success.png" width="280" height="280" alt=""><h2 id="task-success-title">задача выполнена</h2><div id="task-success-button"></div></div></section>
 <section id="success" hidden aria-labelledby="success-title"><img src="salary-sphere/send-success.png" width="280" height="280" alt=""><h2 id="success-title">заявка отправлена</h2><p>следить за её статусом можно в <button type="button" class="link" id="return-to-requests">разделе «Заявки»</button></p></section>
 
 <dialog id="instructions"><button class="close icon" type="button" aria-label="закрыть">×</button><h2>как изменить оклад</h2><p>Нажмите «добавить», укажите причину, тип бюджета, дату и новый оклад. Проверьте новые условия в таблице справа и нажмите «далее».</p></dialog>
@@ -409,7 +435,7 @@ h2 { font-size:24px;line-height:26px;font-weight:400 }
 #employee-edit { display:grid;place-items:center;flex:none;align-self:center;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--sph-color-gray-light) }
 #employee-edit:hover { background:var(--sph-color-gray) }
 #employee-edit svg { width:20px;height:20px }
-.help small,.person small,:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) th small { display:block }
+.help small,.person small,:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) th small { display:block }
 .help small { margin:4px 0 0 26px }
 .help button { background:#fff }
 :where(button:not([class*="sphere_"])) { min-height:40px;padding:0 20px;border:0;border-radius:100px;background:var(--sph-color-gray-light);font:inherit;cursor:pointer }
@@ -469,24 +495,24 @@ input[type=radio] { width:24px;height:24px;margin:0;accent-color:#000 }
 .pay-heading { display:flex;align-items:center;gap:8px;margin-bottom:16px }
 .icon svg { width:20px;height:20px }
 #pay-toggle { display:grid;place-items:center;width:24px;min-height:24px;padding:0;background:transparent }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) { width:max-content;min-width:326px;border-collapse:collapse;font-size:14px;line-height:18px;table-layout:auto }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) :is(th,td) { white-space:nowrap }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) thead th small { font-size:inherit;line-height:inherit;font-weight:inherit }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) :is(th,td) { padding:17px 16px 17px 0;text-align:left;border-bottom:1px solid var(--sph-color-stroke);font-weight:400 }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) tbody :is(th,td) { vertical-align:top }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) thead { color:var(--sph-color-gray-dark) }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) thead th { padding-block:8px;vertical-align:top }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) td,:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) thead th:nth-child(n+2) { min-width:100px }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table)[data-masked] .pay-amount { filter:blur(5px);user-select:none;display:inline-block }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) td small { display:block;color:var(--sph-color-green) }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) td small[data-negative] { color:var(--sph-color-red-status) }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) tbody tr:last-child>* { border-bottom:0 }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) { width:max-content;min-width:326px;border-collapse:collapse;font-size:14px;line-height:18px;table-layout:auto }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) :is(th,td) { white-space:nowrap }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) thead th small { font-size:inherit;line-height:inherit;font-weight:inherit }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) :is(th,td) { padding:17px 16px 17px 0;text-align:left;border-bottom:1px solid var(--sph-color-stroke);font-weight:400 }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) tbody :is(th,td) { vertical-align:top }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) thead { color:var(--sph-color-gray-dark) }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) thead th { padding-block:8px;vertical-align:top }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) td,:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) thead th:nth-child(n+2) { min-width:100px }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table)[data-masked] .pay-amount { filter:blur(5px);user-select:none;display:inline-block }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) td small { display:block;color:var(--sph-color-green) }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) td small[data-negative] { color:var(--sph-color-red-status) }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) tbody tr:last-child>* { border-bottom:0 }
 #request { padding-bottom:84px }
-:is(#request,#submitted,:is(#cb-screen,#approver-screen)) > footer { position:fixed;inset:auto 0 0 80px;z-index:5;padding:0 104px 0 63px;pointer-events:none }
-:is(#request,#submitted,:is(#cb-screen,#approver-screen)) > footer::before { content:"";display:block;height:16px;background:linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.008) 11.79%, rgba(255, 255, 255, 0.032) 21.384%, rgba(255, 255, 255, 0.07) 29.12%, rgba(255, 255, 255, 0.121) 35.336%, rgba(255, 255, 255, 0.181) 40.37%, rgba(255, 255, 255, 0.251) 44.56%, rgba(255, 255, 255, 0.328) 48.243%, rgba(255, 255, 255, 0.411) 51.757%, rgba(255, 255, 255, 0.497) 55.44%, rgba(255, 255, 255, 0.585) 59.63%, rgba(255, 255, 255, 0.674) 64.664%, rgba(255, 255, 255, 0.762) 70.88%, rgba(255, 255, 255, 0.846) 78.616%, rgba(255, 255, 255, 0.926) 88.21%, rgb(255, 255, 255) 100%) }
+:is(#request,#submitted,#employee-screen,:is(#cb-screen,#approver-screen)) > footer { position:fixed;inset:auto 0 0 80px;z-index:5;padding:0 104px 0 63px;pointer-events:none }
+:is(#request,#submitted,#employee-screen,:is(#cb-screen,#approver-screen)) > footer::before { content:"";display:block;height:16px;background:linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.008) 11.79%, rgba(255, 255, 255, 0.032) 21.384%, rgba(255, 255, 255, 0.07) 29.12%, rgba(255, 255, 255, 0.121) 35.336%, rgba(255, 255, 255, 0.181) 40.37%, rgba(255, 255, 255, 0.251) 44.56%, rgba(255, 255, 255, 0.328) 48.243%, rgba(255, 255, 255, 0.411) 51.757%, rgba(255, 255, 255, 0.497) 55.44%, rgba(255, 255, 255, 0.585) 59.63%, rgba(255, 255, 255, 0.674) 64.664%, rgba(255, 255, 255, 0.762) 70.88%, rgba(255, 255, 255, 0.846) 78.616%, rgba(255, 255, 255, 0.926) 88.21%, rgb(255, 255, 255) 100%) }
 .footer-actions { display:flex;gap:8px;align-items:center;min-height:68px;padding:4px 0 16px;background:var(--sph-color-white);pointer-events:auto }
-@media(max-width:900px) { :is(#request,#submitted,:is(#cb-screen,#approver-screen)) > footer { padding-inline:28px } }
-@media(max-width:500px) { :is(#request,#submitted,:is(#cb-screen,#approver-screen)) > footer { left:0;padding-inline:16px } }
+@media(max-width:900px) { :is(#request,#submitted,#employee-screen,:is(#cb-screen,#approver-screen)) > footer { padding-inline:28px } }
+@media(max-width:500px) { :is(#request,#submitted,#employee-screen,:is(#cb-screen,#approver-screen)) > footer { left:0;padding-inline:16px } }
 dialog { border:0;border-radius:24px;padding:32px;width:min(720px,calc(100% - 32px)) }
 dialog::backdrop { background:#0004 }
 .sidepage { position:fixed;inset:16px 16px 16px auto;margin:0;max-height:none;overflow:auto }
@@ -595,7 +621,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
   const money = new Intl.NumberFormat('ru-RU', { style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:2 });
   const growth = new Intl.NumberFormat('ru-RU', { style:'percent',maximumFractionDigits:2,signDisplay:'exceptZero' });
   const dateLabel = new Intl.DateTimeFormat('ru-RU', { day:'numeric', month:'long' });
-  let selectedEmployee = {name:'Пирогова Анастасия Дмитриевна',id:'2094934'};
+  let selectedEmployee = {name:'Пирогова Анастасия Дмитриевна',id:'2094934',employment:100};
 
   function showForm() {
     get('entry').hidden = get('subtitle').hidden = true;
@@ -608,7 +634,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     for (const card of document.querySelectorAll('.person.submitted-person')) {
       const text = card.querySelector(':scope > div');
       text.firstChild.textContent = selectedEmployee.name;
-      text.querySelector('small').textContent = selectedEmployee.id + ' · ЭКДО';
+      text.querySelector('small').textContent = selectedEmployee.id + ' · занятость ' + selectedEmployee.employment + '% · ЭКДО';
       const image = card.querySelector('.employee-photo img');
       image.src = selectedEmployee.photo || 'salary-sphere/approver-portraits-color.png';
       image.style.cssText = selectedEmployee.photo ? '' : `width:500%;height:200%;left:${-(selectedEmployee.portrait%5)*100}%;top:${-Math.floor(selectedEmployee.portrait/5)*100}%;object-fit:fill`;
@@ -678,7 +704,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     const rows=[...table.tBodies[0].rows];
     const piecework=rows.find(row=>row.cells[0].textContent==='сдельное премирование');
     const quarterly=rows.find(row=>row.cells[0].textContent==='квартальная премия');
-    if(piecework && quarterly) quarterly.before(piecework);
+    if(branch==='cb' && piecework && quarterly) quarterly.before(piecework);
     get('submitted-table').replaceChildren(table);
     get('review-pay-toggle').setAttribute('aria-pressed','false');
     get('review-pay-toggle').setAttribute('aria-label','скрыть суммы оклада и дохода');
@@ -732,7 +758,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=d92967dae66ad245"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=ef5b934713555667"></script>
 
 <script>
 (() => {
@@ -742,6 +768,73 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
   const preview = document.getElementById('branch-preview');
   const cb = document.getElementById('cb-screen');
   const approver=document.getElementById('approver-screen');
+  const employee=document.getElementById('employee-screen');
+  const taskSuccess=document.getElementById('task-success');
+  const completedTasks=new Set();
+  document.addEventListener('salary-task-completed',event=>{
+    const taskBranch=event.detail.screenId==='cb-screen' ? 'cb' : event.detail.screenId==='employee-screen' ? 'employee' : 'approver';
+    completedTasks.add(taskBranch);
+    document.getElementById('task-success-title').textContent=taskBranch==='employee' && employee.dataset.lastAction==='signed' ? 'заявление подписано' : 'задача выполнена';
+    cb.hidden=approver.hidden=employee.hidden=true;taskSuccess.hidden=false;window.scrollTo(0,0);
+  });
+  for(const button of document.querySelectorAll('[data-cb-action="approve"],[data-approver-action="approve"]')) button.addEventListener('click',()=>{
+    const branch=button.dataset.cbAction ? 'cb' : 'approver';
+    completedTasks.add(branch);cb.hidden=approver.hidden=employee.hidden=true;taskSuccess.hidden=false;window.scrollTo(0,0);
+  });
+  function openTaskReview(screen) {
+    const branch=screen===cb ? 'cb' : 'approver';
+    completedTasks.delete(branch);taskSuccess.hidden=true;
+    if(!screen.hasAttribute('data-task-review')) {
+      screen.setAttribute('data-task-review','');
+      const action=screen.dataset.lastAction;
+      screen.dataset.reviewOutcome=action || 'approve';
+      screen.querySelector('.request-status').textContent=action==='return' ? 'на доработке у инициатора' : action==='extra' ? 'на доп. согласовании' : action==='cancel' ? (screen.dataset.cancelledBy==='cb' ? 'отменена сотрудником C&B' : 'отменена инициатором') : 'выполнена';
+      screen.querySelector('.request-info dt').textContent='номер задачи';
+      const content=screen.querySelector(branch==='cb' ? '#cb-review-main' : '#approver-main-panel');
+      const pay=content.querySelector('.submitted-pay');
+      const fields=document.createElement('dl');fields.className='submitted-data task-review-data';
+      const add=(label,value)=>{const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;row.append(dt,dd);fields.append(row);};
+      if(branch==='cb') {
+        const source=document.getElementById('cb-main-data');
+        add('причина изменения',source.dataset.reason || 'соблюдение условий приёма или перевода');
+        const date=new Date((source.dataset.date || '2026-09-02')+'T12:00:00');
+        add('дата изменения',new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'}).format(date));
+        document.getElementById('cb-review-tabs').hidden=false;
+      } else {
+        const source=content.querySelector('.submitted-data');
+        const path=cb.querySelector('.cb-department-path').cloneNode(true);
+        content.querySelector('.person').after(path);
+        fields.append(...Array.from(source.children));source.remove();
+      }
+      for(const comment of Array.from(content.querySelectorAll('.cb-initiator-comment'))) {fields.append(...Array.from(comment.children));comment.remove();}
+      if(branch==='cb') add('комментарий',document.querySelector('#cb-comment textarea')?.value.trim() || 'тут будет комментарий, если сотрудник C&B его оставит');
+      if(['reject','return','extra','cancel'].includes(action)) {
+        const banner=document.createElement('section');banner.className='task-outcome-banner';
+        const icon=document.createElement('img');icon.src='salary-sphere/approver-comment.svg';icon.alt='';icon.width=24;icon.height=24;
+        const body=document.createElement('div'),title=document.createElement('p'),time=document.createElement('small'),comment=document.createElement('p');
+        title.textContent=action==='reject' ? 'причина отклонения' : action==='return' ? 'причина возврата на доработку' : action==='cancel' ? 'причина отмены' : 'комментарий для доп. согласующего';
+        time.textContent=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(new Date());
+        comment.textContent=screen.dataset.actionComment;body.append(title,time,comment);banner.append(icon,body);screen.querySelector('.page-head').after(banner);
+      }
+      if(action==='extra') {
+        const row=document.createElement('div'),title=document.createElement('dt'),person=document.createElement('dd');
+        title.textContent='доп. согласующий';person.className='task-additional-person';
+        const avatar=document.createElement('span'),image=document.createElement('img');avatar.className='task-additional-avatar';image.src='salary-sphere/approver-portraits-color.png';image.alt='';
+        const portrait=Number(screen.dataset.additionalApproverPortrait);image.style.left=-(portrait%5)*100+'%';image.style.top=-Math.floor(portrait/5)*100+'%';avatar.append(image);
+        const text=document.createElement('span'),name=document.createElement('span'),id=document.createElement('small');name.textContent=screen.dataset.additionalApproverName;id.textContent=screen.dataset.additionalApprover;text.append(name,id);person.append(avatar,text);row.append(title,person);
+        const list=screen.querySelector('.request-info dl');list.lastElementChild.before(row);
+      }
+      pay.before(fields);
+      const rows=Array.from(pay.querySelectorAll('tbody tr'));
+      const piecework=rows.find(row=>row.cells[0].textContent==='сдельное премирование');
+      const quarterly=rows.find(row=>row.cells[0].textContent==='квартальная премия');
+      if(branch==='cb' && piecework && quarterly) quarterly.before(piecework);
+
+    }
+    cb.hidden=branch!=='cb';approver.hidden=branch!=='approver';window.scrollTo(0,0);
+  }
+  document.addEventListener('salary-back-to-tasks',()=>{if(selected==='employee'){completedTasks.delete('employee');taskSuccess.hidden=true;employee.hidden=false;document.dispatchEvent(new Event('salary-employee-review'));}else openTaskReview(selected==='cb' ? cb : approver);});
+  document.addEventListener('salary-task-review-open',event=>openTaskReview(document.getElementById(event.detail.screenId)));
   let selected = 'initiator';
   document.body.dataset.prototypeBranch=selected;
   let initiatorState = {mainHidden:main.hidden,successHidden:success.hidden,scrollY:0};
@@ -753,22 +846,36 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     document.body.dataset.prototypeBranch = branch;
     controls.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.branch === branch)));
     preview.hidden = true;
+    employee.hidden=branch!=='employee';
     approver.hidden=branch !== 'approver';
     cb.hidden = branch !== 'cb';
+    taskSuccess.hidden=!completedTasks.has(branch);
+    if(!taskSuccess.hidden) {cb.hidden=approver.hidden=employee.hidden=true;document.getElementById('task-success-title').textContent=branch==='employee' && employee.dataset.lastAction==='signed' ? 'заявление подписано' : 'задача выполнена';}
     if(branch === 'initiator') {
       main.hidden = initiatorState.mainHidden;
       success.hidden = initiatorState.successHidden;
       window.scrollTo(0,initiatorState.scrollY);
     } else {
       main.hidden = success.hidden = true;
-      preview.querySelector('h1').textContent = branch === 'cb' ? 'C&B' : 'доп. согласующий';
+      preview.querySelector('h1').textContent = branch === 'employee' ? 'сотрудник' : branch === 'cb' ? 'C&B' : 'доп. согласующий';
       window.scrollTo(0,0);
     }
     sessionStorage.setItem('salary-prototype-branch',branch);
   }
   controls.forEach(button => button.addEventListener('click',()=>selectBranch(button.dataset.branch)));
-  const saved = location.hash === '#approver' ? 'approver' : location.hash === '#cb' ? 'cb' : sessionStorage.getItem('salary-prototype-branch');
+  const saved = location.hash === '#employee' ? 'employee' : location.hash === '#approver' ? 'approver' : location.hash === '#cb' ? 'cb' : sessionStorage.getItem('salary-prototype-branch');
   if(controls.some(button=>button.dataset.branch === saved)) selectBranch(saved);
+  // Incoming task cancellation is a demo state, never an action of the approver.
+  const cancelledBy=new URLSearchParams(location.search).get('cancelledBy');
+  if(['initiator','cb'].includes(cancelledBy) && new URLSearchParams(location.search).get('taskRole')!=='employee') window.addEventListener('load',()=>{
+    const taskBranch=new URLSearchParams(location.search).get('taskRole')==='cb' ? 'cb' : 'approver';
+    const task=taskBranch==='cb' ? cb : approver;
+    selectBranch(taskBranch);
+    task.dataset.lastAction='cancel';
+    task.dataset.cancelledBy=cancelledBy;
+    task.dataset.actionComment='Изменение оклада не соответствует бюджету подразделения';
+    openTaskReview(task);
+  },{once:true});
 })();
 </script>
 <style>
@@ -935,7 +1042,7 @@ body[data-prototype-branch="initiator"]:has(#entry:not([hidden])) > main:first-o
 </style>
 
 <style>
-:is(#cb-screen,#approver-screen) .role-breadcrumbs { margin-bottom:8px;min-height:20px }
+:is(#cb-screen,#approver-screen,#employee-screen) .role-breadcrumbs { margin-bottom:8px;min-height:20px }
 </style>
 
 <style>
@@ -983,5 +1090,142 @@ body[data-prototype-branch="initiator"]:has(#entry:not([hidden])) > main:first-o
 <style>
 .employee-choice-person[data-part="radio"] { width:100% }
 </style>
+<style>
+#prototype-switcher > button { display:none }
+#mobile-role-segment { display:block;min-width:0;max-width:100% }
+#prototype-switcher { padding:0;border:0;background:transparent;box-shadow:none;max-width:calc(100vw - 16px) }
+#mobile-role-segment [data-part="list"] { max-width:100%;overflow-x:auto }
+</style>
 
-<!-- prototype-release:d92967dae66ad245 -->
+<style>
+.person.submitted-person { display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:8px;row-gap:2px;align-items:center;width:fit-content;max-width:100%;padding-block:8px }
+.person.submitted-person > .employee-label { grid-column:1/3;grid-row:1;font:14px/18px var(--sph-font-family-primary);color:var(--sph-color-gray-dark) }
+.person.submitted-person > .employee-photo { grid-column:1;grid-row:2;width:40px;height:40px }
+.person.submitted-person > div { grid-column:2;grid-row:2;min-width:0 }
+.person.submitted-person > #employee-edit { grid-column:3;grid-row:2;margin-left:4px }
+</style>
+
+<style>
+#task-success { margin-left:80px;min-height:100dvh;display:grid;place-items:center;padding:32px }
+#task-success[hidden] { display:none }
+.task-success-content { display:flex;flex-direction:column;align-items:center;text-align:center }
+.task-success-content>img { width:280px;height:280px;margin-bottom:-50px }
+#task-success-title { font:40px/44px var(--sph-font-family-primary);letter-spacing:-.4px;margin:0 }
+#task-success-button { margin-top:48px }
+@media(max-width:767px) { #task-success { margin-left:0;padding:24px 16px } #task-success-title { font-size:28px;line-height:32px } }
+</style>
+
+<style>#task-success-button button { min-width:200px }</style>
+
+<style>
+[data-task-review] > .help,[data-task-review] > footer,[data-task-review] #cb-main-data,[data-task-review] #cb-comment,[data-task-review] #cb-edit,[data-task-review] > .approver-cb-message { display:none!important }
+[data-task-review] .request-status { color:var(--sph-color-black) }
+#cb-review-tabs { margin-bottom:16px }
+.task-review-data { margin-top:16px;gap:16px }
+[data-task-review] .submitted-pay { margin-top:24px }
+</style>
+
+<style>[data-task-review] > .submitted-layout { margin-top:40px }</style>
+
+<style>
+.task-outcome-banner { display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:16px;background:var(--sph-color-gray-light);margin-top:40px }
+.task-outcome-banner>img { flex:none }
+.task-outcome-banner p { margin:0;font:16px/20px var(--sph-font-family-primary) }
+.task-outcome-banner small { display:block;margin:8px 0 4px;color:var(--sph-color-gray-dark);font:12px/14px var(--sph-font-family-primary) }
+[data-task-review]:has(.task-outcome-banner)>.submitted-layout { margin-top:24px }
+[data-review-outcome]:not([data-review-outcome="approve"]) #cb-review-tabs { display:none }
+.task-additional-person { display:flex;align-items:center;gap:8px }
+.task-additional-person small { display:block;font:14px/18px var(--sph-font-family-primary);color:var(--sph-color-gray-dark);margin-top:4px }
+.task-additional-avatar { position:relative;overflow:hidden;border-radius:50%;width:40px;height:40px;flex:none }
+.task-additional-avatar img { position:absolute;width:500%;height:200%;max-width:none;object-fit:fill }
+.task-outcome-snackbar { z-index:10000!important }
+</style>
+
+<style>
+:is(#mobile-role-segment,#mobile-pay-view) [role="tab"]:is(:focus,:focus-visible,[data-focus-visible]) { outline:none;outline-offset:0 }
+:is(#mobile-role-segment,#mobile-pay-view) [role="tab"][data-focus-visible]:not([aria-selected="true"]) { background:var(--sph-color-gray); }
+</style>
+
+<style>#approver-screen .request-status { color:var(--sph-color-black) }</style>
+
+<style>
+#employee-screen { max-width:1440px;padding-right:104px;padding-bottom:116px }
+#employee-screen .submitted-layout { grid-template-columns:minmax(0,700px) 300px;justify-content:space-between;margin-top:40px }
+#employee-screen .employee-content { min-width:0 }
+#employee-screen .submitted-data { gap:4px }
+#employee-screen .submitted-data>div { padding-block:8px }
+#employee-screen .request-info .submitted-data>div { padding:0 }
+#employee-screen .submitted-pay { margin-top:4px }
+#employee-screen .pay-heading { margin:0 0 16px;height:40px }
+#employee-screen .pay-heading h2 { margin:0 }
+#employee-screen .request-status { color:var(--sph-color-black) }
+#employee-tabs { margin-bottom:16px }
+#employee-outcome:empty { display:none }
+#employee-outcome:has(.task-outcome-banner)+.submitted-layout { margin-top:24px }
+#employee-screen .task-outcome-banner p:first-child { font-size:18px;line-height:24px }
+#employee-screen .task-outcome-banner p:last-child { font-size:14px;line-height:18px }
+#employee-screen[data-employee-review] > footer { display:none }
+#employee-document-tools { display:flex;gap:12px;margin-bottom:16px }
+.employee-document-paper { padding:24px;background:var(--sph-color-gray);border-radius:16px }
+.employee-document-paper>img { display:block;width:100%;height:auto }
+#employee-footer-controls button { min-width:165px }
+@media(max-width:1000px) { #employee-screen {padding-right:28px} #employee-screen .submitted-layout {grid-template-columns:minmax(0,1fr) 260px;gap:24px} }
+@media(max-width:767px) { #employee-screen {margin-left:0;padding:24px 16px 116px} #employee-screen .submitted-layout {display:flex;flex-direction:column} #employee-screen table {min-width:0;font-size:12px} #employee-screen .employee-content {width:100%;overflow-x:auto} }
+@media print {body>*:not(#employee-screen),#employee-screen>*:not(.submitted-layout),#employee-screen aside,#employee-main-panel,#employee-tabs,#employee-document-tools {display:none!important} #employee-screen,#employee-screen .submitted-layout {display:block!important;margin:0;padding:0} .employee-document-paper {padding:0;background:white} }
+</style>
+
+<script>
+// Keep short Russian prepositions with the following word, including dynamic Sphere text.
+window.addEventListener('DOMContentLoaded',()=>{
+  const shortPreposition=/(^|[\s(«„—–])((?:в|во|к|ко|с|со|о|об|у|по|на|за|из|от|до))[ \t\n\r]+(?=\S)/giu;
+  const bindWords=text=>text.replace(shortPreposition,'$1$2\u00a0');
+  const excluded='script,style,textarea,input,[contenteditable="true"],pre,code';
+  function normalize(root) {
+    if(root.nodeType===Node.TEXT_NODE) {
+      if(!root.parentElement || root.parentElement.closest(excluded))return;
+      const next=bindWords(root.nodeValue);if(next!==root.nodeValue)root.nodeValue=next;
+      return;
+    }
+    if(root.nodeType!==Node.ELEMENT_NODE || root.closest('script,style,pre,code,[contenteditable="true"]'))return;
+    for(const element of [root,...root.querySelectorAll('[placeholder],[title],[aria-label]')]) {
+      if(element.closest('script,style,pre,code'))continue;
+      for(const attribute of ['placeholder','title','aria-label']) {
+        const value=element.getAttribute(attribute);if(value===null)continue;
+        const next=bindWords(value);if(next!==value)element.setAttribute(attribute,next);
+      }
+    }
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode())normalize(walker.currentNode);
+  }
+  normalize(document.body);
+  const observer=new MutationObserver(records=>{
+    const roots=new Set();
+    for(const record of records) {
+      if(record.type==='childList')for(const node of record.addedNodes)roots.add(node);
+      else roots.add(record.target);
+    }
+    roots.forEach(normalize);
+  });
+  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
+},{once:true});
+</script>
+
+<style>
+:is(#cb-screen,#approver-screen,#employee-screen) { max-width:1360px }
+:is(#cb-screen,#approver-screen,#employee-screen) .submitted-layout { grid-template-columns:minmax(0,600px) 300px;gap:40px;justify-content:space-between }
+:is(#cb-screen,#approver-screen,#employee-screen) .request-info { padding:8px 16px }
+:is(#cb-screen,#approver-screen,#employee-screen) .request-info .submitted-data { gap:0 }
+:is(#cb-screen,#approver-screen,#employee-screen) .request-info .submitted-data>div { padding-block:8px }
+#cb-screen .request-status { color:var(--sph-color-black) }
+#employee-document-tools { gap:12px;align-items:center }
+#employee-document-tools button { padding-inline:0;color:var(--sph-color-black) }
+@media(max-width:1000px) { :is(#cb-screen,#approver-screen,#employee-screen) .submitted-layout { grid-template-columns:minmax(0,1fr) 260px;gap:24px } }
+</style>
+
+<style>
+@media (min-width:768px) and (max-width:1100px) {
+  :is(#cb-screen,#approver-screen,#employee-screen) { padding-right:28px }
+}
+</style>
+
+<!-- prototype-release:ef5b934713555667 -->
