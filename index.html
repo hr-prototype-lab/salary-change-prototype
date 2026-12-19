@@ -220,7 +220,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 .cancelled-message span { white-space:pre-wrap;overflow-wrap:anywhere }
 .cancel-request-modal [data-part="supporting-text"] { width:100%;text-align:left;justify-content:flex-start }
 </style>
-<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=23742a8c1db18dd7">
+<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=8c1ae61a0bef4ca3">
 </head>
 <body>
 <aside class="portal-header" aria-label="Меню Сферы">
@@ -769,7 +769,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=23742a8c1db18dd7"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=8c1ae61a0bef4ca3"></script>
 
 <script>
 (() => {
@@ -1327,6 +1327,9 @@ body[data-initiator-mode="cb"] #request .initiator-cb-path {padding-block:8px;ma
 #initiator-cb-fields .budget-radio-group {padding-block:8px}
 #initiator-cb-fields [data-part="options"] {column-gap:24px}
 @media (max-width:1100px) {#initiator-cb-fields [data-part="options"] {column-gap:16px}}
+
+.initiator-mode-menu:is(:focus,:focus-visible,[data-focus-visible]),
+.initiator-mode-menu :is([role="menu"],[role="menuitemradio"]):is(:focus,:focus-visible,[data-focus-visible]) {outline:none;outline-offset:0}
 </style>
 
-<!-- prototype-release:23742a8c1db18dd7 -->
+<!-- prototype-release:8c1ae61a0bef4ca3 -->
