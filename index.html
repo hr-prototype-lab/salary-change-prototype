@@ -114,7 +114,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 
 /* Submitted request matches frame 9049:103163; inputs remain read-only. */
-#submitted .submitted-layout { grid-template-columns:minmax(0,700px) 300px;gap:40px }
+#submitted .submitted-layout { grid-template-columns:minmax(0,700px) 300px;gap:40px;margin-top:40px }
 #submitted-tabs { margin-bottom:16px }
 #submitted-main-panel { display:flex;flex-direction:column;gap:16px;min-width:0 }
 #submitted-main-panel[hidden] { display:none }
@@ -220,7 +220,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 .cancelled-message span { white-space:pre-wrap;overflow-wrap:anywhere }
 .cancel-request-modal [data-part="supporting-text"] { width:100%;text-align:left;justify-content:flex-start }
 </style>
-<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=73943a8ac625c687">
+<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=23742a8c1db18dd7">
 </head>
 <body>
 <aside class="portal-header" aria-label="Меню Сферы">
@@ -246,7 +246,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 <span class="rail-item" title="сервисы" aria-label="сервисы"><img class="rail-icon rail-icon-16" src="salary-menu/6435f.svg" alt=""></span>
 </div>
 </aside>
-<nav id="prototype-switcher" aria-label="Ветка прототипа"><button type="button" data-branch="initiator" aria-pressed="true">инициатор</button><button type="button" data-branch="cb" aria-pressed="false">C&amp;B</button><button type="button" data-branch="approver" aria-pressed="false">доп. согласующий</button><button type="button" data-branch="employee" aria-pressed="false">сотрудник</button><div id="mobile-role-segment"></div></nav>
+<nav id="prototype-switcher" aria-label="Ветка прототипа"><button type="button" data-branch="initiator" aria-pressed="true">инициатор</button><button type="button" data-branch="cb" aria-pressed="false">C&amp;B</button><button type="button" data-branch="approver" aria-pressed="false">доп. согласующий</button><button type="button" data-branch="employee" aria-pressed="false">сотрудник</button><div id="initiator-mode-filter"></div><div id="mobile-role-segment"></div></nav>
 <section id="branch-preview" hidden><h1></h1><p>экраны этой ветки пока не подключены</p></section>
 <main>
 <header class="page-head"><button id="mobile-back" type="button" aria-label="назад к выбору сотрудника"><img src="salary-sphere/arrow-left.svg" width="24" height="24" alt=""></button><div id="initiator-breadcrumbs"></div><h1>изменение оклада для офисных сотрудников</h1><p id="subtitle">выберите сотрудника, чей оклад хотите изменить</p></header>
@@ -260,11 +260,13 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
       <div class="person submitted-person"><span class="employee-label">сотрудник</span><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · занятость 100% · ЭКДО</small></div><button id="employee-edit" type="button" aria-label="изменить сотрудника"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M17.1833 3.90666C17.3919 3.69811 17.7309 3.69811 17.9394 3.90666L20.0944 6.06159C20.3029 6.27013 20.3029 6.6091 20.0944 6.81766L20.0944 6.81771L18.2227 8.68902L15.3118 5.77815L17.1833 3.90666ZM13.7584 5.21031C13.7451 5.22183 13.7322 5.2339 13.7195 5.24651C13.7069 5.25912 13.6949 5.27207 13.6833 5.28532L2.84733 16.1213L2.84656 16.1221C2.46302 16.504 2.24951 17.022 2.24951 17.5608V21.0002C2.24951 21.4145 2.5853 21.7502 2.99951 21.7502H6.43892C6.97765 21.7502 7.49548 21.5368 7.87736 21.1535L7.87841 21.1524L18.7378 10.2952C18.743 10.2903 18.7481 10.2853 18.7532 10.2802C18.7583 10.2751 18.7632 10.27 18.7681 10.2648L21.155 7.87842L21.155 7.87837C21.9494 7.08403 21.9494 5.79527 21.155 5.00093L19.0001 2.846C18.2058 2.05166 16.917 2.05166 16.1227 2.846L13.7584 5.21031ZM17.162 9.74957L6.81639 20.0931L6.81492 20.0946C6.71603 20.194 6.58114 20.2502 6.43892 20.2502H3.74951V17.5608C3.74951 17.4186 3.80573 17.2837 3.90515 17.1848L3.90657 17.1834L14.2512 6.83881L17.162 9.74957Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg></button></div>
+      <dl class="submitted-data initiator-cb-path"><div><dt>полный путь до подразделения</dt><dd>X5 RG · Торговая сеть Пятерочка · Территория Волга · Центральный офис Территории Волга · Управление маркетинга</dd></div></dl>
       <label class="field"><span>причина изменения</span><select id="reason" required><option value="">причина изменения</option><option>удержание сотрудника</option><option>соблюдение условий приёма или перевода</option><option>другое</option></select></label>
       <div class="amounts">
         <label class="field"><span>дата изменения</span><input id="date" type="date" required></label>
         <label class="field"><span>оклад с РК СН, ₽</span><input id="gross" type="number" step="0.01" min="0.01" placeholder="оклад с РК СН, ₽" required></label>
       </div>
+      <div id="initiator-cb-fields"></div>
       <label class="field comment"><span id="comment-label">комментарий</span><textarea id="comment" required rows="3" placeholder="комментарий"></textarea></label>
       <div class="salary-attachments">
         <div id="salary-file-picker"></div>
@@ -292,7 +294,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     </div>
   </div>
   <div id="mobile-form-end" aria-hidden="true"></div>
-  <footer><div class="footer-actions"><div id="mobile-bottom-button"></div><button class="primary" type="submit">далее</button><p id="result" role="status"></p><button id="cancel-request" class="link" type="button">отменить заявку</button></div></footer>
+  <footer><div class="footer-actions"><div id="mobile-bottom-button"></div><button class="primary" type="submit">отправить</button><span id="initiator-extra-action"></span><p id="result" role="status"></p><button id="cancel-request" class="link" type="button">отменить заявку</button></div></footer>
 </form>
 
 <section id="submitted" hidden aria-label="отправленная заявка">
@@ -302,7 +304,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
       <div id="submitted-tabs"></div>
       <div id="submitted-main-panel">
       <div class="person submitted-person"><span class="employee-label">сотрудник</span><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · занятость 100% · ЭКДО</small></div></div>
-      <dl class="submitted-data submitted-main-data"><div><dt>причина изменения</dt><dd id="submitted-reason"></dd></div><div><dt>дата изменения</dt><dd id="submitted-date"></dd></div><div><dt>комментарий</dt><dd id="submitted-comment"></dd></div></dl>
+      <dl class="submitted-data initiator-cb-path"><div><dt>полный путь до подразделения</dt><dd>X5 RG · Торговая сеть Пятерочка · Территория Волга · Центральный офис Территории Волга · Управление маркетинга</dd></div></dl><dl class="submitted-data submitted-main-data"><div><dt>причина изменения</dt><dd id="submitted-reason"></dd></div><div><dt>дата изменения</dt><dd id="submitted-date"></dd></div><div><dt>комментарий</dt><dd id="submitted-comment"></dd></div></dl>
       <div class="submitted-pay"><div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="review-pay-toggle" type="button" aria-pressed="false" aria-controls="review-pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M1.46969 1.46967C1.76258 1.17678 2.23745 1.17678 2.53035 1.46967L22.5303 21.4697C22.8232 21.7626 22.8232 22.2374 22.5303 22.5303C22.2375 22.8232 21.7626 22.8232 21.4697 22.5303L17.3626 18.4232C16.0753 19.1017 14.6693 19.5306 13.2189 19.6852C11.5788 19.8599 9.92032 19.6799 8.35598 19.1572C6.79164 18.6346 5.35802 17.7815 4.15241 16.656C2.94681 15.5304 1.99741 14.1587 1.36865 12.6339C1.36525 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36525 11.3743 1.36865 11.3661C2.19541 9.36115 3.56949 7.63706 5.32505 6.38569L1.46969 2.53033C1.17679 2.23744 1.17679 1.76256 1.46969 1.46967ZM6.4028 7.46344C4.78197 8.55823 3.51407 10.1072 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.3089 13.3978 4.13198 14.5848 5.17604 15.5595C6.2244 16.5383 7.47102 17.28 8.83132 17.7345C10.1916 18.189 11.6338 18.3456 13.0599 18.1936C14.1655 18.0758 15.2414 17.7747 16.2441 17.3047L14.0678 15.1284C13.4494 15.5372 12.7189 15.7565 11.9673 15.75C10.9841 15.7414 10.0435 15.3471 9.34823 14.6518C8.65295 13.9565 8.25857 13.016 8.25002 12.0327C8.24349 11.2812 8.46279 10.5506 8.87157 9.93222L6.4028 7.46344ZM9.96964 11.0303C9.82346 11.3363 9.74697 11.6743 9.74997 12.0197C9.75509 12.6096 9.99172 13.174 10.4089 13.5911C10.8261 14.0083 11.3904 14.2449 11.9803 14.2501C12.3257 14.2531 12.6637 14.1766 12.9697 14.0304L9.96964 11.0303ZM17.0623 7.12491C15.1803 6.02055 12.9885 5.56251 10.8218 5.82073C10.4105 5.86975 10.0373 5.57605 9.98829 5.16475C9.93927 4.75345 10.233 4.38029 10.6443 4.33127C13.1363 4.03429 15.657 4.56108 17.8215 5.83119C19.986 7.1013 21.6753 9.04492 22.6314 11.3652C22.6332 11.3695 22.6349 11.3738 22.6366 11.3781C22.6381 11.382 22.6397 11.386 22.6411 11.39C22.787 11.7829 22.787 12.2151 22.6411 12.608C22.638 12.6164 22.6348 12.6247 22.6314 12.633C22.2382 13.5862 21.7186 14.4821 21.0866 15.2967C20.8327 15.624 20.3615 15.6835 20.0343 15.4296C19.707 15.1757 19.6475 14.7045 19.9015 14.3773C20.4474 13.6736 20.8969 12.9001 21.2379 12.0774C21.2547 12.0264 21.2547 11.9715 21.2379 11.9206C20.4053 9.91019 18.9393 8.22631 17.0623 7.12491Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg><svg aria-hidden="true" data-eye="show" hidden width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -315,7 +317,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     <aside class="request-info"><dl class="submitted-data">
       <div><dt>номер заявки</dt><dd>475935</dd></div>
       <div><dt>дата создания</dt><dd id="submitted-created"></dd></div>
-      <div><dt>срок принятия решения</dt><dd id="submitted-deadline"></dd></div>
+      
       <div><dt>статус</dt><dd class="request-status" id="submitted-status"></dd></div>
       <div><dt>инициатор</dt><dd class="initiator"><span class="initiator-avatar"><img src="salary-sphere/initiator.svg" alt=""></span><span>Семёнов Юрий Михайлович<small>2094934</small></span></dd></div>
     </dl></aside>
@@ -417,7 +419,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 <section id="task-success" hidden aria-labelledby="task-success-title"><div class="task-success-content"><img src="salary-sphere/send-success.png" width="280" height="280" alt=""><h2 id="task-success-title">задача выполнена</h2><div id="task-success-button"></div></div></section>
 <section id="success" hidden aria-labelledby="success-title"><img src="salary-sphere/send-success.png" width="280" height="280" alt=""><h2 id="success-title">заявка отправлена</h2><p>следить за её статусом можно в <button type="button" class="link" id="return-to-requests">разделе «Заявки»</button></p></section>
 
-<dialog id="instructions"><button class="close icon" type="button" aria-label="закрыть">×</button><h2>как изменить оклад</h2><p>Нажмите «добавить», укажите причину, тип бюджета, дату и новый оклад. Проверьте новые условия в таблице справа и нажмите «далее».</p></dialog>
+<dialog id="instructions"><button class="close icon" type="button" aria-label="закрыть">×</button><h2>как изменить оклад</h2><p>Нажмите «добавить», укажите причину, тип бюджета, дату и новый оклад. Проверьте новые условия в таблице справа и нажмите «отправить».</p></dialog>
 <style>
 * { box-sizing:border-box }
 [hidden] { display:none!important }
@@ -505,7 +507,7 @@ input[type=radio] { width:24px;height:24px;margin:0;accent-color:#000 }
 :is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) td,:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) thead th:nth-child(n+2) { min-width:100px }
 :is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table)[data-masked] .pay-amount { filter:blur(5px);user-select:none;display:inline-block }
 :is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) td small { display:block;color:var(--sph-color-green) }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) td small[data-negative] { color:var(--sph-color-red-status) }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) td small[data-negative] { color:var(--sph-color-red) }
 :is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table,#employee-pay-table) tbody tr:last-child>* { border-bottom:0 }
 #request { padding-bottom:84px }
 :is(#request,#submitted,#employee-screen,:is(#cb-screen,#approver-screen)) > footer { position:fixed;inset:auto 0 0 80px;z-index:5;padding:0 104px 0 63px;pointer-events:none }
@@ -655,16 +657,24 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
   function renderPay() {
     const next = gross.valueAsNumber;
     const valid = Number.isFinite(next) && next > 0;
-    const rk = 10;
-    const sn = 20;
+    const cbInitiator=document.body.dataset.initiatorMode==='cb';
+    const pay=cbInitiator ? (window.salaryInitiatorPay || {}) : {regional:10,north:20,quarterlyBonus:15,annualBonus:5,budget:'Capex/Opex'};
+    const rk=Number(pay.regional || 0),sn=Number(pay.north || 0);
+    const quarterly=Number(pay.quarterlyBonus || 0),annual=Number(pay.annualBonus || 0),bonus=quarterly+annual;
+    const percent=value=>value ? value+'%' : 'отсутствует';
+    const rows=[...get('pay-table').tBodies[0].rows];
+    const piecework=rows.find(row=>row.cells[0].textContent==='сдельное премирование');
+    const quarterlyRow=rows.find(row=>row.cells[0].textContent==='квартальная премия');
+    const totalRow=rows.find(row=>row.cells[0].textContent==='сумма премий');
+    if(piecework && quarterlyRow && totalRow) {if(cbInitiator)quarterlyRow.before(piecework);else totalRow.after(piecework);}
     const base = next / (1 + (rk + sn) / 100);
     document.querySelectorAll('.future').forEach(cell => { cell.hidden = !(date.value || valid); });
-    const data = valid ? { base:money.format(base),gross:money.format(next),income:money.format(next*1.2),quarterlyBonus:'15%',annualBonus:'5%',totalBonus:'20%',piecework:'не применяется',budget:'Capex/Opex',regional:rk ? rk+'%' : 'отсутствует',north:sn ? sn+'%' : 'отсутствует' } : {quarterlyBonus:'15%',annualBonus:'5%',totalBonus:'20%',piecework:'не применяется',budget:'Capex/Opex',regional:'10%',north:'20%'};
+    const data = valid ? { base:money.format(base),gross:money.format(next),income:money.format(next*(1+bonus/100)),quarterlyBonus:percent(quarterly),annualBonus:percent(annual),totalBonus:percent(bonus),piecework:'не применяется',budget:pay.budget || '–',regional:rk ? rk+'%' : 'отсутствует',north:sn ? sn+'%' : 'отсутствует' } : {quarterlyBonus:'15%',annualBonus:'5%',totalBonus:'20%',piecework:'не применяется',budget:'Capex/Opex',regional:'10%',north:'20%'};
     const previous = date.value ? new Date(date.value + 'T12:00:00') : null;
     get('new-date').textContent = previous ? '(' + (previous.getDate() === 2 ? 'со ' : 'с ') + dateLabel.format(previous) + ')' : '';
     get('old-date').textContent = previous ? '(до ' + dateLabel.format(previous) + ')' : '';
     document.querySelectorAll('[data-out]').forEach(node => { node.textContent = data[node.dataset.out] ?? '–'; });
-    const changes = { base:base/100000-1,gross:next/125000-1,income:next*1.2/150000-1 };
+    const changes = { base:base/100000-1,gross:next/125000-1,income:next*(1+bonus/100)/150000-1 };
     document.querySelectorAll('[data-growth]').forEach(node => {
       const change = changes[node.dataset.growth];
       node.textContent = valid && change ? growth.format(change) : '';
@@ -672,6 +682,8 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     });
   }
 
+  document.addEventListener('salary-initiator-pay-change',renderPay);
+  document.addEventListener('salary-initiator-mode-change',()=>{renderPay();if(!get('submitted').hidden)get('return-to-requests').click();});
   form.addEventListener('input', () => { renderPay(); get('result').textContent = ''; });
   get('reason').addEventListener('change', event => {
     const comment = get('comment');
@@ -693,6 +705,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     form.hidden = true;
     get('entry').hidden = get('subtitle').hidden = true;
     get('submitted').hidden = false;
+    document.querySelector('.page-head h1').textContent=(document.body.dataset.initiatorMode==='cb' ? 'согласовать изменение оклада сотрудника ' : 'изменение оклада сотрудника ')+selectedEmployee.name;
     get('submitted-reason').textContent = get('reason').value;
     get('submitted-date').textContent = date.value ? dateLabel.format(new Date(date.value + 'T12:00:00')) : '';
     get('submitted-comment').textContent = get('comment').value || 'тут будет комментарий, если инициатор его оставит';
@@ -704,7 +717,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     const rows=[...table.tBodies[0].rows];
     const piecework=rows.find(row=>row.cells[0].textContent==='сдельное премирование');
     const quarterly=rows.find(row=>row.cells[0].textContent==='квартальная премия');
-    if(branch==='cb' && piecework && quarterly) quarterly.before(piecework);
+    if(piecework && quarterly) quarterly.before(piecework);
     get('submitted-table').replaceChildren(table);
     get('review-pay-toggle').setAttribute('aria-pressed','false');
     get('review-pay-toggle').setAttribute('aria-label','скрыть суммы оклада и дохода');
@@ -716,8 +729,6 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     const stamp = new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
     const created = new Date();
     get('submitted-created').textContent = stamp.format(created);
-    const deadline = new Date(created);deadline.setDate(deadline.getDate()+3);
-    get('submitted-deadline').textContent = stamp.format(deadline);
     window.scrollTo(0,0);
   });
   for (const id of ['pay-toggle','review-pay-toggle','cb-pay-toggle','approver-pay-toggle']) get(id).addEventListener('click', event => {
@@ -758,7 +769,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=73943a8ac625c687"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=23742a8c1db18dd7"></script>
 
 <script>
 (() => {
@@ -1270,4 +1281,52 @@ window.addEventListener('DOMContentLoaded',()=>{
 #employee-screen .task-outcome-banner small {color:rgb(0 0 0 / 60%)}
 </style>
 
-<!-- prototype-release:73943a8ac625c687 -->
+<style>
+#entry #add { height:48px;min-height:48px;padding-inline:24px;font-size:16px;line-height:20px }
+#employee-footer-controls button[data-variant="primary"] { height:48px;min-height:48px;padding:0 24px 1px;font-size:16px;line-height:20px;background:#6458ff;box-shadow:inset 0 6px 18px #ffffff99,inset 0 -6px 30px #ffffff99 }
+</style>
+
+<style>
+#employee-footer-controls button {height:48px;min-height:48px;min-width:165px;padding:0 24px 1px;font-size:16px;line-height:20px;align-self:center}
+#employee-footer-controls button[data-variant="danger"] {color:var(--sph-color-red);background:var(--sph-color-red-light);box-shadow:none}
+#employee-footer-controls button[data-variant="danger"][data-hovered] {background:var(--sph-color-red-light-hover)}
+@media(max-width:1100px) {#employee-footer-controls button {min-width:130px}}
+
+@media (min-width:768px) and (max-width:1100px) {
+  .cb-left-actions {flex-wrap:wrap-reverse}
+  .cb-footer {align-items:flex-end}
+}
+
+#submitted-status [data-part="root"] {width:100%;font-size:18px;line-height:24px;gap:6px}
+#submitted-status [data-part="marker"] {width:8px;height:8px}
+#review-pay-table :is(th,td) {padding-block:19px}
+#review-pay-table thead th {padding-top:5px;padding-bottom:11px}
+
+#initiator-mode-filter {flex:none;align-self:center}
+#prototype-switcher {align-items:center;gap:12px}
+#initiator-mode-filter button {height:32px;padding:4px 8px;font-size:14px;line-height:18px;color:var(--sph-color-black);gap:6px}
+body:not([data-prototype-branch="initiator"]) #initiator-mode-filter {display:none}
+body[data-prototype-branch="initiator"] #prototype-switcher {top:12px}
+.initiator-cb-path,#initiator-cb-fields,#initiator-extra-action {display:none}
+body[data-initiator-mode="cb"] .initiator-cb-path {display:grid}
+body[data-initiator-mode="cb"] #initiator-cb-fields {display:flex;flex-direction:column;gap:12px}
+body[data-initiator-mode="cb"] #initiator-extra-action {display:inline-flex}
+#initiator-cb-fields .kit-field {width:294px;max-width:100%}
+#initiator-cb-fields [data-part="options"] {column-gap:16px;row-gap:12px;flex-wrap:nowrap}
+#request .initiator-cb-path {margin:0}
+#submitted .initiator-cb-path {margin:0}
+#initiator-extra-action button {height:48px;font-size:16px;white-space:nowrap}
+[data-part="day"][data-disabled], [data-part="day"][data-disabled] [data-part="day-button"] {cursor:pointer!important}
+@media(max-width:767px) {body[data-prototype-branch="initiator"] #prototype-switcher {top:auto;gap:4px} #initiator-mode-filter button {font-size:12px;padding-inline:4px} #initiator-extra-action {display:none!important}}
+
+.initiator-mode-menu [data-part="surface"] {width:max-content!important;min-width:0!important}
+.initiator-mode-menu [role="menu"] {width:max-content;min-width:0}
+.initiator-mode-menu [data-part="label"] {white-space:nowrap}
+
+body[data-initiator-mode="cb"] #request .initiator-cb-path {padding-block:8px;margin-top:-8px}
+#initiator-cb-fields .budget-radio-group {padding-block:8px}
+#initiator-cb-fields [data-part="options"] {column-gap:24px}
+@media (max-width:1100px) {#initiator-cb-fields [data-part="options"] {column-gap:16px}}
+</style>
+
+<!-- prototype-release:23742a8c1db18dd7 -->
