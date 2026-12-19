@@ -156,8 +156,8 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 
 #prototype-switcher { position:fixed;top:12px;right:16px;z-index:100001;display:flex;gap:3px;padding:4px;background:rgba(255,255,255,.96);border:1px solid var(--sph-color-stroke);border-radius:12px;box-shadow:0 2px 10px #00000012;backdrop-filter:blur(8px) }
-#prototype-switcher button { min-height:30px;padding:6px 10px;border-radius:8px;font-size:12px;line-height:18px;background:transparent;color:var(--sph-color-gray-dark);white-space:nowrap }
-#prototype-switcher button[aria-pressed="true"] { background:#000;color:#fff }
+#prototype-switcher > button { min-height:30px;padding:6px 10px;border-radius:8px;font-size:12px;line-height:18px;background:transparent;color:var(--sph-color-gray-dark);white-space:nowrap }
+#prototype-switcher > button[aria-pressed="true"] { background:#000;color:#fff }
 #branch-preview { margin-left:80px;padding:120px 64px;min-height:100vh }
 #branch-preview h1 { font-size:32px;line-height:36px;margin-bottom:12px }
 #branch-preview p { color:var(--sph-color-gray-dark) }
@@ -220,7 +220,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 .cancelled-message span { white-space:pre-wrap;overflow-wrap:anywhere }
 .cancel-request-modal [data-part="supporting-text"] { width:100%;text-align:left;justify-content:flex-start }
 </style>
-<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=8c1ae61a0bef4ca3">
+<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=45b55315f4c04737">
 </head>
 <body>
 <aside class="portal-header" aria-label="Меню Сферы">
@@ -572,8 +572,8 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 
 #prototype-switcher { position:fixed;top:12px;right:16px;z-index:100001;display:flex;gap:3px;padding:4px;background:rgba(255,255,255,.96);border:1px solid var(--sph-color-stroke);border-radius:12px;box-shadow:0 2px 10px #00000012;backdrop-filter:blur(8px) }
-#prototype-switcher button { min-height:30px;padding:6px 10px;border-radius:8px;font-size:12px;line-height:18px;background:transparent;color:var(--sph-color-gray-dark);white-space:nowrap }
-#prototype-switcher button[aria-pressed="true"] { background:#000;color:#fff }
+#prototype-switcher > button { min-height:30px;padding:6px 10px;border-radius:8px;font-size:12px;line-height:18px;background:transparent;color:var(--sph-color-gray-dark);white-space:nowrap }
+#prototype-switcher > button[aria-pressed="true"] { background:#000;color:#fff }
 #branch-preview { margin-left:80px;padding:120px 64px;min-height:100vh }
 #branch-preview h1 { font-size:32px;line-height:36px;margin-bottom:12px }
 #branch-preview p { color:var(--sph-color-gray-dark) }
@@ -769,7 +769,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=8c1ae61a0bef4ca3"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=45b55315f4c04737"></script>
 
 <script>
 (() => {
@@ -896,7 +896,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
   body[data-prototype-branch="initiator"] .portal-header { display:none }
   body[data-prototype-branch="initiator"] > main:first-of-type { margin:0;padding:0 16px 24px;max-width:100%;width:100%;min-width:0 }
   body[data-prototype-branch="initiator"] #prototype-switcher { position:relative;top:auto;right:auto;width:calc(100% - 32px);max-width:420px;margin:8px 16px 16px;justify-content:space-between;backdrop-filter:none }
-  body[data-prototype-branch="initiator"] #prototype-switcher button { flex:0 1 auto;min-width:0;padding-inline:6px }
+  body[data-prototype-branch="initiator"] #prototype-switcher > button { flex:0 1 auto;min-width:0;padding-inline:6px }
   body[data-prototype-branch="initiator"] .page-head > p { display:none }
   body[data-prototype-branch="initiator"] .page-head h1 { font-size:34px;line-height:34px;letter-spacing:-.34px;max-width:100%;overflow-wrap:break-word }
   #mobile-back { display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:8px;margin:0 0 4px -12px;background:transparent }
@@ -949,7 +949,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
   body[data-prototype-branch="initiator"] [data-salary-calendar] [role="dialog"] { max-width:100% }
 }
 </style>
-<style>@media(max-width:360px) { body[data-prototype-branch="initiator"] #prototype-switcher button { font-size:11px;padding-inline:4px } }</style>
+<style>@media(max-width:360px) { body[data-prototype-branch="initiator"] #prototype-switcher > button { font-size:11px;padding-inline:4px } }</style>
 <style>
 #mobile-role-segment,#mobile-bottom-button { display:none }
 #mobile-form-end { height:1px }
@@ -1304,7 +1304,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 
 #initiator-mode-filter {flex:none;align-self:center}
 #prototype-switcher {align-items:center;gap:12px}
-#initiator-mode-filter button {height:32px;padding:4px 8px;font-size:14px;line-height:18px;color:var(--sph-color-black);gap:6px}
+
 body:not([data-prototype-branch="initiator"]) #initiator-mode-filter {display:none}
 body[data-prototype-branch="initiator"] #prototype-switcher {top:12px}
 .initiator-cb-path,#initiator-cb-fields,#initiator-extra-action {display:none}
@@ -1317,7 +1317,7 @@ body[data-initiator-mode="cb"] #initiator-extra-action {display:inline-flex}
 #submitted .initiator-cb-path {margin:0}
 #initiator-extra-action button {height:48px;font-size:16px;white-space:nowrap}
 [data-part="day"][data-disabled], [data-part="day"][data-disabled] [data-part="day-button"] {cursor:pointer!important}
-@media(max-width:767px) {body[data-prototype-branch="initiator"] #prototype-switcher {top:auto;gap:4px} #initiator-mode-filter button {font-size:12px;padding-inline:4px} #initiator-extra-action {display:none!important}}
+@media(max-width:767px) {body[data-prototype-branch="initiator"] #prototype-switcher {top:auto;gap:4px}  #initiator-extra-action {display:none!important}}
 
 .initiator-mode-menu [data-part="surface"] {width:max-content!important;min-width:0!important}
 .initiator-mode-menu [role="menu"] {width:max-content;min-width:0}
@@ -1330,6 +1330,11 @@ body[data-initiator-mode="cb"] #request .initiator-cb-path {padding-block:8px;ma
 
 .initiator-mode-menu:is(:focus,:focus-visible,[data-focus-visible]),
 .initiator-mode-menu :is([role="menu"],[role="menuitemradio"]):is(:focus,:focus-visible,[data-focus-visible]) {outline:none;outline-offset:0}
+
+#initiator-mode-filter button:is(:focus,:focus-visible,[data-focus-visible]) {outline:none!important;outline-offset:0}
+body:has(#initiator-mode-filter [aria-expanded="true"]) :is([role="listbox"],[role="option"],[data-placement]:has([role="listbox"])) {outline:none!important;outline-offset:0}
+body:has(#initiator-mode-filter [aria-expanded="true"]) [data-placement]:has([role="listbox"]) [data-part="surface"] {width:max-content!important;min-width:0!important}
+body:has(#initiator-mode-filter [aria-expanded="true"]) [role="listbox"] {width:max-content;min-width:0}
 </style>
 
-<!-- prototype-release:8c1ae61a0bef4ca3 -->
+<!-- prototype-release:45b55315f4c04737 -->
