@@ -169,7 +169,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 .cb-main-fields { display:grid;gap:12px;margin:12px 0 16px;max-width:600px }
 .cb-main-date { width:294px;max-width:100% }
-#entry #add { height:40px;min-height:40px;min-width:142px;padding:0 20px 1px;font-size:14px;line-height:18px;box-shadow:inset 0 6px 16px #ffffff99,inset 0 -6px 28px #ffffff99 }
+#entry #add { height:40px;min-height:40px;min-width:142px;padding:0 20px 1px;font-size:14px;line-height:18px }
 
 .cb-action-fields { display:grid;gap:12px }
 .cb-action-modal [data-part="title"] { white-space:normal }
@@ -220,7 +220,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 .cancelled-message span { white-space:pre-wrap;overflow-wrap:anywhere }
 .cancel-request-modal [data-part="supporting-text"] { width:100%;text-align:left;justify-content:flex-start }
 </style>
-<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=97e82cc49080fb34">
+<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=8bc9f4e8d61038bc">
 </head>
 <body>
 <aside class="portal-header" aria-label="Меню Сферы">
@@ -443,7 +443,7 @@ h2 { font-size:24px;line-height:26px;font-weight:400 }
 :where(button:not([class*="sphere_"])) { min-height:40px;padding:0 20px;border:0;border-radius:100px;background:var(--sph-color-gray-light);font:inherit;cursor:pointer }
 .primary { min-width:165px;color:#fff;background:var(--sph-color-violet);box-shadow:var(--sph-gradient-sphere-shadow);padding-inline:22px }
 .primary:hover { box-shadow:var(--sph-gradient-sphere-hover-shadow) }
-#request .primary { height:48px;padding:0 24px 1px;background:#6458ff;box-shadow:inset 0 6px 18px rgb(255 255 255 / 60%),inset 0 -6px 30px rgb(255 255 255 / 60%) }
+#request .primary { height:48px;padding:0 24px 1px;background:#6458ff }
 .kit-field[data-pointer-selection] [data-part="frame"] { outline:none }
 .portal-header { position:fixed;inset:0 auto 0 0;width:80px;display:flex;flex-direction:column;align-items:center;gap:36px;padding:20px 0 0;overflow:auto;scrollbar-width:none;background:#fff }
 .rail-photo { display:block;flex:none;border-radius:50%;object-fit:cover;outline:.5px solid var(--sph-color-stroke);outline-offset:-.5px }
@@ -597,7 +597,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 #cb-comment { margin-top:24px }
 .cb-footer { justify-content:space-between;gap:40px }
 .cb-left-actions { display:flex;gap:8px;align-items:center }
-:is(#cb-screen,#approver-screen) .primary { height:48px;min-width:165px;padding:0 24px 1px;background:#6458ff;box-shadow:inset 0 6px 18px #ffffff99,inset 0 -6px 30px #ffffff99 }
+:is(#cb-screen,#approver-screen) .primary { height:48px;min-width:165px;padding:0 24px 1px;background:#6458ff }
 .cb-return,.cb-extra { display:flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 24px 1px;white-space:nowrap;font-size:16px;line-height:20px }
 .cb-return { padding-left:20px;background:var(--sph-color-gray-light) }
 .cb-extra { padding-inline:0;background:transparent }
@@ -769,7 +769,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=97e82cc49080fb34"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=8bc9f4e8d61038bc"></script>
 
 <script>
 (() => {
@@ -1283,7 +1283,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 
 <style>
 #entry #add { height:48px;min-height:48px;padding-inline:24px;font-size:16px;line-height:20px }
-#employee-footer-controls button[data-variant="primary"] { height:48px;min-height:48px;padding:0 24px 1px;font-size:16px;line-height:20px;background:#6458ff;box-shadow:inset 0 6px 18px #ffffff99,inset 0 -6px 30px #ffffff99 }
+#employee-footer-controls button[data-variant="primary"] { height:48px;min-height:48px;padding:0 24px 1px;font-size:16px;line-height:20px;background:#6458ff }
 </style>
 
 <style>
@@ -1335,6 +1335,14 @@ body[data-initiator-mode="cb"] #request .initiator-cb-path {padding-block:8px;ma
 body:has(#initiator-mode-filter [aria-expanded="true"]) :is([role="listbox"],[role="option"],[data-placement]:has([role="listbox"])) {outline:none!important;outline-offset:0}
 body:has(#initiator-mode-filter [aria-expanded="true"]) [data-placement]:has([role="listbox"]) [data-part="surface"] {width:max-content!important;min-width:0!important}
 body:has(#initiator-mode-filter [aria-expanded="true"]) [role="listbox"] {width:max-content;min-width:0}
+
+/* Legacy HTML buttons follow the same hover tokens as Sphere Button. */
+:where(button:not([class*="sphere_"])) {transition:background-color 150ms ease-in-out,box-shadow 150ms ease-in-out,opacity 150ms ease-in-out}
+@media (hover:hover) {
+  .submitted-cancel:not(:disabled):hover {background:var(--sph-color-red-light-hover)}
+  .cb-return:not(:disabled):hover {background:var(--sph-color-gray)}
+  :is(.cb-extra,.cb-edit,.link,.icon):not(:disabled):hover {opacity:.75}
+}
 </style>
 
-<!-- prototype-release:97e82cc49080fb34 -->
+<!-- prototype-release:8bc9f4e8d61038bc -->
