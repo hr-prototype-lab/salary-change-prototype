@@ -220,7 +220,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 .cancelled-message span { white-space:pre-wrap;overflow-wrap:anywhere }
 .cancel-request-modal [data-part="supporting-text"] { width:100%;text-align:left;justify-content:flex-start }
 </style>
-<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=d96834d4c62e966b">
+<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=fbb844953498c5cb">
 </head>
 <body>
 <aside class="portal-header" aria-label="Меню Сферы">
@@ -769,7 +769,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=d96834d4c62e966b"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=fbb844953498c5cb"></script>
 
 <script>
 (() => {
@@ -1145,11 +1145,14 @@ body[data-prototype-branch="initiator"]:has(#entry:not([hidden])) > main:first-o
 .task-outcome-banner small { display:block;margin:8px 0 4px;color:var(--sph-color-gray-dark);font:12px/14px var(--sph-font-family-primary) }
 [data-task-review]:has(.task-outcome-banner)>.submitted-layout { margin-top:24px }
 [data-review-outcome]:not([data-review-outcome="approve"]) #cb-review-tabs { display:none }
-.task-additional-person { display:flex;align-items:center;gap:8px }
+.task-additional-person { display:flex;align-items:flex-start;gap:8px }
 .task-additional-person small { display:block;font:14px/18px var(--sph-font-family-primary);color:var(--sph-color-gray-dark);margin-top:4px }
 .task-additional-avatar { position:relative;overflow:hidden;border-radius:50%;width:40px;height:40px;flex:none }
 .task-additional-avatar img { position:absolute;width:500%;height:200%;max-width:none;object-fit:fill }
 .task-outcome-snackbar { z-index:10000!important }
+/* Figma 9142:54052 uses a filled green success icon, unlike the kit outline. */
+.task-outcome-snackbar [data-tone="positive"] span[aria-hidden="true"] { background:url("salary-sphere/snackbar-positive.svg") center/24px 24px no-repeat }
+.task-outcome-snackbar [data-tone="positive"] span[aria-hidden="true"] > svg { visibility:hidden }
 </style>
 
 <style>
@@ -1345,4 +1348,4 @@ body:has(#initiator-mode-filter [aria-expanded="true"]) [role="listbox"] {width:
 }
 </style>
 
-<!-- prototype-release:d96834d4c62e966b -->
+<!-- prototype-release:fbb844953498c5cb -->
