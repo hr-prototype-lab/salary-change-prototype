@@ -208,8 +208,6 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 .approver-cb-message p { font-size:18px;line-height:24px;margin-bottom:8px }
 .approver-cb-message small { display:block;color:#0009;font-size:12px;line-height:14px;margin-bottom:4px }
 .approver-cb-message span { display:block;font-size:14px;line-height:18px }
-#approver-tabs { margin-bottom:16px }
-#approver-history p { margin-top:16px }
 
 .date-warning { margin:6px 0 0;color:#976600;font-size:12px;line-height:16px;text-align:left }
 
@@ -220,7 +218,12 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 .cancelled-message span { white-space:pre-wrap;overflow-wrap:anywhere }
 .cancel-request-modal [data-part="supporting-text"] { width:100%;text-align:left;justify-content:flex-start }
 </style>
-<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=3f6f41990becebd1">
+<link rel="stylesheet" href="salary-sphere/salary-sphere.css?v=79287faa5d6fdb1b">
+<style>
+#approver-tabs { margin-bottom:16px }
+#approver-screen:not([data-task-review]) #approver-tabs { display:none }
+#approver-history p { margin-top:16px }
+</style>
 </head>
 <body>
 <aside class="portal-header" aria-label="Меню Сферы">
@@ -374,8 +377,8 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 <path d="M12 5.75061C10.0196 5.75061 8.08376 6.33865 6.43794 7.44018C4.79701 8.53843 3.51806 10.0978 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.51806 13.9022 4.79701 15.4616 6.43794 16.5598C8.08376 17.6613 10.0196 18.2494 12 18.2494C13.9804 18.2494 15.9163 17.6613 17.5621 16.5598C19.203 15.4616 20.482 13.9022 21.2379 12.0784C21.2547 12.0275 21.2547 11.9725 21.2379 11.9216C20.482 10.0978 19.203 8.53843 17.5621 7.44018C15.9163 6.33865 13.9804 5.75061 12 5.75061ZM5.60363 6.19361C7.49632 4.92685 9.72253 4.25061 12 4.25061C14.2775 4.25061 16.5037 4.92685 18.3964 6.19361C20.2891 7.46037 21.763 9.26059 22.6314 11.366C22.6348 11.3743 22.638 11.3826 22.6411 11.391C22.787 11.7839 22.787 12.2161 22.6411 12.609C22.638 12.6174 22.6348 12.6257 22.6314 12.6339C21.763 14.7394 20.2891 16.5396 18.3964 17.8064C16.5037 19.0731 14.2775 19.7494 12 19.7494C9.72253 19.7494 7.49632 19.0731 5.60363 17.8064C3.71094 16.5396 2.237 14.7394 1.36867 12.6339C1.36526 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36526 11.3743 1.36867 11.366C2.237 9.26059 3.71094 7.46037 5.60363 6.19361ZM12 9.74999C10.7574 9.74999 9.75002 10.7574 9.75002 12C9.75002 13.2426 10.7574 14.25 12 14.25C13.2427 14.25 14.25 13.2426 14.25 12C14.25 10.7574 13.2427 9.74999 12 9.74999ZM8.25002 12C8.25002 9.92893 9.92895 8.24999 12 8.24999C14.0711 8.24999 15.75 9.92893 15.75 12C15.75 14.0711 14.0711 15.75 12 15.75C9.92895 15.75 8.25002 14.0711 8.25002 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg></button></div></div><table id="approver-pay-table"><thead><tr><th>показатель</th><th>текущие условия<small>(до 2 сентября)</small></th><th>новые условия<small>(со 2 сентября)</small></th></tr></thead><tbody><tr><th scope="row">оклад без РК СН</th><td><span class="pay-amount">100 000 ₽</span></td><td><span class="pay-amount">120 000 ₽</span><small>+20%</small></td></tr><tr><th scope="row">районный коэффициент</th><td>10%</td><td>10%</td></tr><tr><th scope="row">северная надбавка</th><td>20%</td><td>20%</td></tr><tr><th scope="row">оклад с РК СН</th><td><span class="pay-amount">125 000 ₽</span></td><td><span class="pay-amount">144 000 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">квартальная премия</th><td>15%</td><td>15%</td></tr><tr><th scope="row">годовая премия</th><td>5%</td><td>5%</td></tr><tr><th scope="row">сумма премий</th><td>20%</td><td>20%</td></tr><tr><th scope="row">сдельное премирование</th><td>не применяется</td><td>не применяется</td></tr><tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td><span class="pay-amount">172 800 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td>Capex/Opex</td></tr></tbody></table></section>
       <section class="cb-documents" id="approver-file-picker"></section>
-</div><div id="approver-history" hidden><h2>история изменений</h2><p>12 апреля, 16:48</p><p>задача отправлена на дополнительное согласование</p></div>
-    </div>
+</div>
+    <div id="approver-history" hidden><h2>история изменений</h2><p>12 апреля, 16:48</p><p>задача отправлена на дополнительное согласование</p></div></div>
     <aside class="request-info"><dl class="submitted-data">
       <div><dt>номер заявки</dt><dd>475935</dd></div>
       <div><dt>дата создания</dt><dd>2 октября, 13:44</dd></div>
@@ -769,7 +772,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=3f6f41990becebd1"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=79287faa5d6fdb1b"></script>
 
 <script>
 (() => {
@@ -1348,4 +1351,4 @@ body:has(#initiator-mode-filter [aria-expanded="true"]) [role="listbox"] {width:
 }
 </style>
 
-<!-- prototype-release:3f6f41990becebd1 -->
+<!-- prototype-release:79287faa5d6fdb1b -->
